@@ -1,7 +1,9 @@
 """Exact area and real-linear counterexample search for the torus building block."""
 
+import argparse
 from fractions import Fraction as Q
 from itertools import product
+from math import isqrt
 
 import z3
 
@@ -54,5 +56,44 @@ def verify():
     return count
 
 
+def grid_height(p, i, j):
+    # The stored integer is the scaled piecewise-linear height times p².
+    # The strip width is 1/20, so its midpoint has scaled time 42.
+    t = 80*i
+    for center in (30, 10, 50):
+        u = 80*j - p*center
+        if center == 30:
+            inside = t < 40*p and abs(u) < 20*p and 5*abs(u) < 20*p + 3*t
+        else:
+            inside = (44*p <= t and 3*t < 200*p and abs(u) < 10*p
+                      and 5*abs(u) < min(200*p - 3*t, 3*t - 80*p))
+        if inside:
+            return 2*t*t + 2*u*u + 12800*p*(t + max(0, t-42*p))
+    return None
+
+
+def check_prime_grid(p):
+    heights = {}
+    for i, j in product(range(p), repeat=2):
+        value = grid_height(p, i, j)
+        if value is not None:
+            heights[i, j] = value
+    inverse = (p+1)//2
+    midpoints = 0
+    for (x, a), hx in heights.items():
+        for (z, b), hz in heights.items():
+            mid = ((x+z)*inverse % p, (a+b)*inverse % p)
+            if mid in heights:
+                assert hx+hz-2*heights[mid] >= 80**2*((x-z)**2 + (a-b)**2)
+                midpoints += 1
+    return midpoints
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--max-prime", type=int, default=31)
+    args = parser.parse_args()
     print(f"area={area()} gain={area()-Q(7, 24)} infeasible carry cases={verify()}")
+    primes = [p for p in range(3, args.max_prime+1, 2)
+              if all(p % q for q in range(3, isqrt(p)+1, 2))]
+    print(f"prime grids={len(primes)} exact midpoint triples={sum(map(check_prime_grid, primes))}")

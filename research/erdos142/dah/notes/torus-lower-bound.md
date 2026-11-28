@@ -3,7 +3,7 @@
 28 November 2026. Put $A_* = 1/2-1/\sqrt{24}$. For the fixed three-term problem we obtain
 
 $$
- r_3(N)\ \gg\ \frac{N}{(\log N)^{3/2}}
+ r_3(N)\ \gg\ \frac{N}{(\log N)^{1/4}}
  \exp\!\left[-2\sqrt{\log(1/A_*)\,\log N}\right].
 $$
 
@@ -45,18 +45,30 @@ $$
 
 In the close, unwrapped case the left side is exactly $6\varepsilon^{-2}(t_x-t_z)^2+(u_x-u_z)^2$. In the remaining cases $t_x^2+t_z^2-2t_y^2\ge\varepsilon^2/2$. This follows from the midpoint identity for $|t_x-t_z|\ge\varepsilon$ in the unwrapped case. For a downward wrap the ordinary midpoint is $t_y+1/2$ and the same difference is at least $1/2$. The first term of $f$ thus contributes at least six, while the transverse term contributes at least $-4(1/4)^2$ and the squared distance is at most two. This proves (1).
 
+## A height with range linear in the inverse strip width
+
+Put $\tau=1/2+\varepsilon/2$ and $g(t)=t+\max(0,t-\tau)$. The height
+
+$$
+ H(t,a)=2t^2+2u^2+(8/\varepsilon)g(t)
+$$
+
+also satisfies (1) and lies in $[0,20/\varepsilon]$. To see this, let $m=(t_x+t_z)/2$. We already proved $m\ge t_y$. Since $g$ is convex and has slopes at least one, the surplus $g(t_x)+g(t_z)-2g(t_y)$ is at least $2(m-t_y)$. For a downward wrap this is at least one. For an unwrapped midpoint with endpoints in different bands, order them with $t_x<1/2$ and $t_z\ge1/2+\varepsilon$. The surplus is $\min(\tau-t_x,t_z-\tau)\ge\varepsilon/2$. In both cases the last term contributes at least four. The time-square contribution is nonnegative, the transverse contribution is at least $-1/4$, and the squared endpoint distance is at most two. For an unwrapped midpoint with both endpoints in the same band, the midpoint is in that band and the transverse midpoint identity proved above holds regardless of $|t_x-t_z|$. The first two terms of $H$ already contribute the full squared distance.
+
 ## From block area to an integer set
 
-Choose $v=\sqrt{3/2}$ and take $d$ large with $\varepsilon=1/d$. In $T_\varepsilon^d$ the sum of the $d$ heights ranges over an interval of length at most $13d^3$. Divide that interval into buckets of length $\delta^2/4$, for $0<\delta<1$. One bucket gives a measurable $S\subset[0,1)^{2d}$ of measure at least $c\,A_*^d\delta^2/d^3$, with an absolute $c>0$, since $(A_*-1/(2d))^d\gg A_*^d$. For any modular midpoint triple in $S$, summing (1) over the blocks shows that the sum of the squared coordinate differences between its endpoints is at most $\delta^2/2$. In particular every ordinary coordinate difference is strictly smaller than $\delta$.
+Choose $v=\sqrt{3/2}$ and take $d$ large with $\varepsilon=1/d$. Under the uniform probability measure on $T_\varepsilon^d$, the $d$ heights $H$ are independent, each in $[0,20d]$. Their sum has variance at most $400d^3$. By Chebyshev's inequality at least three quarters of the mass lies in an interval of length $80d^{3/2}$. Divide this interval into buckets of length at most $\delta^2/4$, with $0<\delta<1$. One bucket gives a measurable $S\subset[0,1)^{2d}$ of measure at least $c A_*^d\delta^2/d^{3/2}$, since $(A_*-1/(2d))^d\gg A_*^d$. Summing (1) shows that the ordinary squared Euclidean distance between the endpoints of any modular midpoint triple in $S$ is at most $\delta^2/2$.
 
-Set $\delta=N^{-1/(2d)}/4$. For a uniform random $\theta\in(\mathbb R/\mathbb Z)^{2d}$ and each $1\le j\le N$, the probability that every coordinate of $j\theta$ has distance less than $\delta$ to zero is $(2\delta)^{2d}$. The sum over $j$ is $2^{-2d}<1$. Choose a $\theta$ avoiding all these events. For a uniform translation $w$, the mean number of integers $1\le i\le N$ with $i\theta+w\in S$ is $N\mu(S)$. At least one translation attains this mean. Those integers have no nonconstant three-term progression, since the positive difference of its endpoints would be some $j\le N$ for which all coordinates of $j\theta$ are within $\delta$ of zero. Hence
+Set $\delta=\sqrt d\,N^{-1/(2d)}/4$. With the choice of $d$ below, $\delta$ tends to zero. For uniform $\theta\in(\mathbb R/\mathbb Z)^{2d}$, each $j\theta$ is uniform when $1\le j\le N$. The measure of the torus ball of radius $\delta$ is at most the Euclidean ball volume $\pi^d\delta^{2d}/d!$. Since $d!\ge(d/\mathrm e)^d$, the union of these $N$ events has measure at most $(\pi\mathrm e/16)^d<1$. Choose a $\theta$ for which all these multiples avoid the ball. For a uniform translation $w$, the mean number of $1\le i\le N$ with $i\theta+w\in S$ is $N\mu(S)$. At least one translation attains this mean. Those integers have no nonconstant three-term progression, since the positive difference $j$ of its endpoints would put $j\theta$ inside the ball. Hence
 
 $$
- r_3(N)\gg N d^{-3}\exp[-d\log(1/A_*)-(\log N)/d].
+ r_3(N)\gg N d^{-1/2}\exp[-d\log(1/A_*)-(\log N)/d].
 $$
 
-Taking $d$ to be a nearest integer to $\sqrt{\log N/\log(1/A_*)}$ proves the stated bound, including the logarithmic prefactor.
+Taking $d$ to be a nearest integer to $\sqrt{\log N/\log(1/A_*)}$ proves the stated bound. Rounding $d$ alters the optimized exponent by $O(1/d)$.
 
 ## Verification
 
-Lean 4.33.1 verifies (1) for every modular midpoint, using coordinates in units of $1/80$. The affine level in those units has intercept $80(1/2-v/3)$ and slope $v$. With $e=80\varepsilon$ and $K=12/\varepsilon^2$, `midpoint_height` applies to every real slope above. Its audit lists only `propext`, `Classical.choice` and `Quot.sound`. For the rational instance $v=6/5$, a separate checker integrates the five trapezoids exactly and rules out all 108 counterexample systems using Z3's linear-real-arithmetic solver. Run `python3 tools/erdos142/torus_block.py` with the Python `z3-solver` package. The measure argument transferring (1) to the integer bound is a written proof. [Lean proof](../tools/erdos142/TorusBlock.lean) · [Independent checker](../tools/erdos142/torus_block.py)
+Lean 4.33.1 verifies (1) for both heights, using coordinates in units of $1/80$. The affine level has intercept $80(1/2-v/3)$ and slope $v$. Set $e=80\varepsilon$. The declaration `midpoint_height` uses $K=12/\varepsilon^2$, and `linear_gap_height` uses $K=640/\varepsilon$. Lean also checks the trapezoid-area algebra and the optimizing slope. The audits list only `propext`, `Classical.choice` and `Quot.sound`. For $v=6/5$, a separate checker integrates the five trapezoids exactly and rules out all 108 counterexample systems using Z3's linear-real-arithmetic solver. It also checks the second height using integer arithmetic on 287,656 modular midpoint triples across all 14 odd prime grids through 47. Run `python3 tools/erdos142/torus_block.py --max-prime 47` with the Python `z3-solver` package. The measure, concentration and volume arguments giving the displayed asymptotic lower bound are written proofs. [Lean geometry](../tools/erdos142/TorusBlock.lean) · [Independent checker](../tools/erdos142/torus_block.py)
+
+A finite analog of the projection step is also kernel-checked. In a finite abelian group $G$, suppose $B$ is a shell whose modular midpoint triples have endpoint difference in a set $D$. If multiplication by $j$ is injective for each $1\le j<N$ and $(N-1)|D|<|G|$, the theorem proves $N|B|\le |G|r_3(N)$ for the ordinary integer Roth number. This applies in particular to a vector space over a prime field of characteristic greater than $N$. [Finite projection theorem](../tools/erdos142/TorusTransfer.lean)
