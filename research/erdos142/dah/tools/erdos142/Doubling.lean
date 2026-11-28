@@ -1,5 +1,9 @@
 import FormalConjecturesForMathlib.Combinatorics.AP.Basic
+import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Data.Finset.Image
+import Mathlib.Data.Finset.Prod
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.Ring
 
 namespace Erdos142Doubling
@@ -305,5 +309,115 @@ theorem golden_rational {k u v : ℕ} (hk : 6 ≤ k) (hv : 0 < v)
       _ ≤ v*N+v*B := Nat.add_le_add_left gain _
       _ = v*(N+B) := (Nat.mul_add _ _ _).symm
       _ ≤ _ := Nat.mul_le_mul_left v pack
+
+/-- A step coprime to m visits every residue in its first m terms. -/
+private theorem visits_residue {m d : ℕ} (hm : 0 < m) (hd : m.Coprime d)
+    (x y : ℕ) (hy : y < m) : ∃ i < m, (x+i*d)%m=y := by
+  let f := fun i : ℕ => (x+i*d)%m
+  have inj : Set.InjOn f (↑(range m)) := by
+    intro i hi j hj h
+    have eq : x+i*d ≡ x+j*d [MOD m] := h
+    have e := Nat.ModEq.cancel_right_of_coprime hd (eq.add_left_cancel' x)
+    exact e.eq_of_lt_of_lt (mem_range.mp hi) (mem_range.mp hj)
+  have sub : (range m).image f ⊆ range m := by
+    intro z hz
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hz
+    exact mem_range.mpr (Nat.mod_lt _ hm)
+  have onto := eq_of_subset_of_card_le sub (card_image_of_injOn inj).ge
+  have member : y ∈ (range m).image f := by rw [onto]; exact mem_range.mpr hy
+  obtain ⟨i,hi,h⟩ := mem_image.mp member
+  exact ⟨i,mem_range.mp hi,h⟩
+
+/-- Expand every point into p adjacent points and delete the least frequent
+class modulo a power of p. The remaining set can have no k-term progression. -/
+theorem prime_dilation {k p t : ℕ} (hk : 1 < k) (hp : Nat.Prime p)
+    (hfit : p^t ≤ k) (n : ℕ) :
+    (p^t-1)*(p*R k n) ≤ p^t * R k (p*n) := by
+  let m := p^t
+  have hm : 0 < m := pow_pos hp.pos _
+  obtain ⟨A,hA,fA,ac⟩ := attained hk n
+  let enc : ℕ × ℕ → ℕ := fun v => p*(v.1-1)+v.2+1
+  let S := (A ×ˢ range p).image enc
+  have decode {a j : ℕ} (ha : a ∈ A) (hj : j < p) :
+      (enc (a,j)-1)/p+1=a := by
+    have a1 := (mem_Icc.mp (hA ha)).1
+    simp only [enc, Nat.add_sub_cancel, Nat.mul_add_div hp.pos,
+      Nat.div_eq_of_lt hj, Nat.add_zero]
+    omega
+  have inj : Set.InjOn enc ↑(A ×ˢ range p) := by
+    rintro ⟨a,i⟩ hai ⟨b,j⟩ hbj eq
+    obtain ⟨ha,hi⟩ := mem_product.mp hai
+    obtain ⟨hb,hj⟩ := mem_product.mp hbj
+    have same : a=b := by
+      calc
+        a = (enc (a,i)-1)/p+1 := (decode ha (mem_range.mp hi)).symm
+        _ = (enc (b,j)-1)/p+1 := by rw [eq]
+        _ = b := decode hb (mem_range.mp hj)
+    subst b
+    dsimp [enc] at eq
+    have : i=j := by omega
+    rw [this]
+  have sc : S.card=p*R k n := by
+    dsimp [S]
+    rw [card_image_of_injOn inj, card_product, card_range, ac, Nat.mul_comm]
+  have inside : S ⊆ Icc 1 (p*n) := by
+    intro x hx
+    obtain ⟨⟨a,j⟩,ha,rfl⟩ := mem_image.mp hx
+    obtain ⟨am,jm⟩ := mem_product.mp ha
+    obtain ⟨lo,hi⟩ := mem_Icc.mp (hA am)
+    change 1 ≤ a at lo
+    change a ≤ n at hi
+    have jb : j < p := mem_range.mp jm
+    have bound := Nat.mul_le_mul_left p hi
+    have full : p*(a-1)+p=p*a := by
+      rw [← Nat.mul_succ, show (a-1).succ=a by omega]
+    apply mem_Icc.mpr
+    change 1 ≤ p*(a-1)+j+1 ∧ p*(a-1)+j+1 ≤ p*n
+    omega
+  have source {x : ℕ} (hx : x ∈ S) : (x-1)/p+1 ∈ A := by
+    obtain ⟨⟨a,j⟩,ha,rfl⟩ := mem_image.mp hx
+    obtain ⟨am,jm⟩ := mem_product.mp ha
+    rw [decode am (mem_range.mp jm)]
+    exact am
+  obtain ⟨y,hy,small⟩ := exists_card_fiber_lt_of_card_lt_mul
+    (s := S) (t := range m) (f := fun z => z%m)
+    (n := S.card/m+1) (by simpa using Nat.lt_mul_div_succ S.card hm)
+  let bad := S.filter (fun z => z%m=y)
+  let kept := S \ bad
+  have retained {x : ℕ} (hx : x ∈ kept) : x ∈ S ∧ x%m≠y := by
+    obtain ⟨hs,hb⟩ := mem_sdiff.mp hx
+    exact ⟨hs,fun e => hb (mem_filter.mpr ⟨hs,e⟩)⟩
+  have free : NoStep kept k := by
+    rintro ⟨x,d,hd,all⟩
+    by_cases dv : p ∣ d
+    · obtain ⟨e,rfl⟩ := dv
+      have epos : 0 < e := Nat.pos_of_mul_pos_left hd
+      have start : x ∈ kept := by simpa using all 0 (by omega)
+      have xpos := (mem_Icc.mp (inside (retained start).1)).1
+      apply fA
+      refine ⟨(x-1)/p+1,e,epos,?_⟩
+      intro i hi
+      have orig := source (retained (all i hi)).1
+      have form : x+i*(p*e)-1=(x-1)+p*(i*e) := by
+        rw [show i*(p*e)=p*(i*e) by ring]
+        omega
+      rw [form,Nat.add_mul_div_left _ _ hp.pos] at orig
+      convert orig using 1
+      omega
+    · have cop : m.Coprime d := (hp.coprime_iff_not_dvd.mpr dv).pow_left t
+      obtain ⟨i,hi,eq⟩ := visits_residue hm cop x y (mem_range.mp hy)
+      exact (retained (all i (hi.trans_le hfit))).2 eq
+  have card := cap hk (fun x hx => inside (retained hx).1) free
+  have split : kept.card+bad.card=S.card := card_sdiff_add_card_eq_card (filter_subset _ _)
+  have few : m*bad.card ≤ S.card := by
+    apply (Nat.mul_le_mul_left m (show bad.card ≤ S.card/m from Nat.le_of_lt_succ small)).trans
+    exact Nat.mul_div_le _ _
+  have sum := congrArg (m*·) split
+  simp only [Nat.mul_add] at sum
+  have pred : (m-1)*S.card+S.card=m*S.card := by
+    rw [← Nat.succ_mul, show (m-1).succ=m by omega]
+  have target : (m-1)*S.card ≤ m*kept.card := by omega
+  rw [sc] at target
+  exact target.trans (Nat.mul_le_mul_left m card)
 
 end Erdos142Doubling

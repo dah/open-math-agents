@@ -30,7 +30,7 @@ $$
 F(2n)\ge F(a)+F(b)\ge (2/3+1/2) F(n).
 $$
 
-For a check on the possible constant, $r_3(4)=3$ and $r_3(8)=4$. The set $\{1,2,4,8\}$ attains four. Any five selected from $[1,8]$ force a triple, as can be checked in the 56 five-element subsets. Thus a lower doubling factor valid for the three-term problem at **all** lengths can be at most $4/3$.
+For a check on the possible constant, $r_3(5)=4$ and $r_3(10)=5$. The sets $\{1,2,4,5\}$ and $\{1,2,4,5,10\}$ attain these values. Exhaustion of the subsets at both lengths verifies maximality. Thus a lower doubling factor valid for the three-term problem at **all** lengths can be at most $5/4$. In the published table through 211, the minimum of $r_3(2n)/r_3(n)$ for $1\le n\le105$ occurs only at $n=5$. This example imposes no upper bound on the asymptotic limit inferior. [OEIS A003002, data](https://oeis.org/A003002/b003002.txt)
 
 ## Longer progressions
 
@@ -50,7 +50,7 @@ $$
 F(pn)\ge p(1-p^{-t})F(n).
 $$
 
-In particular, for $k\ge8$ one has $F(2n)\ge(7/4)F(n)$, and more generally the factor is $2(1-2^{-\lfloor\log_2 k\rfloor})$. This digit argument is a written proof.
+In particular, for $k\ge8$ one has $F(2n)\ge(7/4)F(n)$, and more generally the factor is $2(1-2^{-\lfloor\log_2 k\rfloor})$. The declaration `prime_dilation` verifies the general prime and prime-power inequality in Lean. [Proof](../tools/erdos142/Doubling.lean)
 
 ## What remains open
 
