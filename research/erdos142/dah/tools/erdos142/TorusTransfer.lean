@@ -1,7 +1,9 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
 
 namespace Erdos142Transfer
 
@@ -99,5 +101,41 @@ theorem prime_projection {p : ℕ} [Fact p.Prime] (d N : ℕ) (less : N ≤ p)
   have same := congrFun eq i
   simp only [Pi.smul_apply,nsmul_eq_mul] at same
   exact mul_left_cancel₀ nz same
+
+omit [Fintype G] [DecidableEq G] in
+/-- A Cartesian power of a single midpoint inequality controls every endpoint
+difference in a shell of the summed height. -/
+theorem product_shell_close (d : ℕ) (T : Set G) (H W : G → ℝ)
+    (block : ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x+z=y+y → W (z-x) ≤ H x+H z-2*H y)
+    (B D : Finset (Fin d → G)) (level width : ℝ)
+    (inside : ∀ x ∈ B, ∀ i, x i ∈ T)
+    (shell : ∀ x ∈ B, level ≤ ∑ i, H (x i) ∧ (∑ i, H (x i)) < level+width)
+    (ball : ∀ u : Fin d → G, (∑ i, W (u i)) < 2*width → u ∈ D) :
+    ∀ x ∈ B, ∀ y ∈ B, ∀ z ∈ B, x+z=y+y → z-x ∈ D := by
+  intro x hx y hy z hz mid
+  apply ball
+  have coordinate (i : Fin d) : W (z i-x i) ≤ H (x i)+H (z i)-2*H (y i) :=
+    block _ (inside x hx i) _ (inside y hy i) _ (inside z hz i) (congrFun mid i)
+  have total := sum_le_sum (s := (univ : Finset (Fin d))) (fun i _ => coordinate i)
+  simp only [sum_sub_distrib, sum_add_distrib, ← mul_sum] at total
+  change (∑ i, W (z i-x i)) < 2*width
+  linarith [(shell x hx).2, (shell z hz).2, (shell y hy).1]
+
+/-- A bound for the ordinary interval Roth number directly from a shell
+and a single-coordinate block, in any finite abelian group. -/
+theorem product_shell_projection (d N : ℕ) (T : Set G) (H W : G → ℝ)
+    (block : ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x+z=y+y → W (z-x) ≤ H x+H z-2*H y)
+    (B D : Finset (Fin d → G)) (level width : ℝ)
+    (inside : ∀ x ∈ B, ∀ i, x i ∈ T)
+    (shell : ∀ x ∈ B, level ≤ ∑ i, H (x i) ∧ (∑ i, H (x i)) < level+width)
+    (ball : ∀ u : Fin d → G, (∑ i, W (u i)) < 2*width → u ∈ D)
+    (injective : ∀ j ∈ Icc 1 (N-1), Function.Injective (fun v : G => j • v))
+    (room : (N-1)*D.card < Fintype.card G ^ d) :
+    N*B.card ≤ Fintype.card G ^ d * rothNumberNat N := by
+  have group_card : Fintype.card (Fin d → G) = Fintype.card G ^ d := by simp
+  rw [← group_card] at room ⊢
+  apply finite_projection N B D (product_shell_close d T H W block B D level width inside shell ball) _ room
+  intro j hj a b h
+  exact funext (fun i => injective j hj (congrFun h i))
 
 end Erdos142Transfer

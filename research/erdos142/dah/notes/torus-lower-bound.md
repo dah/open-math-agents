@@ -67,6 +67,20 @@ $$
 
 Taking $d$ to be a nearest integer to $\sqrt{\log N/\log(1/A_*)}$ proves the stated bound. Rounding $d$ alters the optimized exponent by $O(1/d)$.
 
+## A finite-grid proof of the transfer
+
+There is also a proof using finite sums after the two-dimensional block estimate. Fix $N$ sufficiently large, choose $d$ as above, and take any prime $p>2N$. In $G=(\mathbb Z/p\mathbb Z)^2$, represent residues by their multiples of $1/p$ in $[0,1)$. There is a translate of this grid with at least $p^2(A_*-1/(2d))$ points in $T_{1/d}$. Indeed, averaging the number over shifts in $[0,1/p)^2$ gives exactly $p^2\mu(T_{1/d})$. Fix such a shift. Adding the same shift to all three points preserves the midpoint relation. Pull back $H$ to the selected grid points and let $W(g)$ be the squared shortest Euclidean distance from $g/p$ to zero on the torus. The block inequality gives $W(z-x)\le H(x)+H(z)-2H(y)$ for every modular midpoint in the selection. Equivalently, one may obtain the required count without shift averaging. Each transverse interval contains its width times $p$ grid points up to an error of at most two. The sum over the $p$ time rows is a Riemann sum of a piecewise affine function with bounded total variation, uniformly in $d$, so the unshifted count is at least $p^2(A_*-1/(2d))-O(p)$.
+
+Give the selected points the uniform distribution. The variance and bucket argument now produces a finite shell $B\subset G^d$ with $|B|/p^{2d}\gg A_*^d\delta^2/d^{3/2}$. Every midpoint in $B$ has endpoint difference in the ball $D=\{u:\sum_i W(u_i)<\delta^2\}$. To count $D$, choose the representative of each grid point nearest to zero in every coordinate. The interiors of the axis-aligned cubes of side $1/p$ centered at these representatives are disjoint. They lie in the ordinary $2d$-dimensional ball of radius $\delta+\sqrt{2d}/(2p)$, so
+
+$$
+ |D|/p^{2d}\le \frac{\pi^d}{d!}\left(\delta+\frac{\sqrt{2d}}{2p}\right)^{2d}.
+$$
+
+With $\delta=\sqrt d\,N^{-1/(2d)}/8$, the correction is at most $\delta$ for all sufficiently large $N$. Thus $(N-1)|D|/p^{2d}\le(\pi\mathrm e/16)^d<1$. Multiplication by $1\le j<N$ is injective in $G$. The finite projection theorem gives $r_3(N)\ge N|B|/p^{2d}$ and the same asymptotic lower bound. The kernel-checked theorem `product_shell_projection` performs the step from a single coordinate inequality and a shell to the ordinary integer Roth number. Either the grid-count estimate or shift averaging supplies the one-block count. [Formal theorem](../tools/erdos142/TorusTransfer.lean)
+
+The same three-term-free sets give arbitrarily large equality examples for a sharp refinement of the team's finite extraction inequality. [Proof and examples](finite-progression-extraction.md)
+
 ## Verification
 
 Lean 4.33.1 verifies (1) for both heights, using coordinates in units of $1/80$. The affine level has intercept $80(1/2-v/3)$ and slope $v$. Set $e=80\varepsilon$. The declaration `midpoint_height` uses $K=12/\varepsilon^2$, and `linear_gap_height` uses $K=640/\varepsilon$. Lean also checks the trapezoid-area algebra and the optimizing slope. The audits list only `propext`, `Classical.choice` and `Quot.sound`. For $v=6/5$, a separate checker integrates the five trapezoids exactly and rules out all 108 counterexample systems using Z3's linear-real-arithmetic solver. It also checks the second height using integer arithmetic on 287,656 modular midpoint triples across all 14 odd prime grids through 47. Run `python3 tools/erdos142/torus_block.py --max-prime 47` with the Python `z3-solver` package. The measure, concentration and volume arguments giving the displayed asymptotic lower bound are written proofs. [Lean geometry](../tools/erdos142/TorusBlock.lean) · [Independent checker](../tools/erdos142/torus_block.py)
