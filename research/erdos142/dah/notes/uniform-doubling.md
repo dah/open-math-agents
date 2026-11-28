@@ -52,6 +52,27 @@ $$
 
 In particular, for $k\ge8$ one has $F(2n)\ge(7/4)F(n)$, and more generally the factor is $2(1-2^{-\lfloor\log_2 k\rfloor})$. The declaration `prime_dilation` verifies the general prime and prime-power inequality in Lean. [Proof](../tools/erdos142/Doubling.lean)
 
+## The sharp leading term of the worst doubling loss
+
+Let $D_k=\inf_{n\ge1}r_k(2n)/r_k(n)$. For $k\ge4$,
+
+$$
+ 2-\frac1{\lfloor k/2\rfloor-1}
+ \ \le\ D_k\ \le\ 2-\frac1{\lceil k/2\rceil}.
+$$
+
+In particular $D_k=2-2/k+O(k^{-2})$ as $k\to\infty$. For every power of two $k\ge4$, the exact value is $D_k=2-2/k$. Here the infimum runs over **all** interval lengths, including lengths comparable to $k$.
+
+First, choose a prime $p\le k$ and any positive integer $q\le p$. The dilation bound at $p$ gives $F(pt)\ge(p-1)F(t)$. The last $p-q$ intervals of length $t$ in $[1,pt]$ contain at most $(p-q)F(t)$ points of a maximal set. Thus
+
+$$
+ F(qt)\ge(q-1)F(t)\qquad(1\le q\le p\le k,\ p\text{ prime}).
+$$
+
+Set $m=\lfloor k/2\rfloor$, $q=m-1$, $t=\lfloor n/m\rfloor$, and $b=n-t$. Bertrand's postulate supplies a prime $q<p\le2q\le k$. As $b\ge qt$, we get $F(b)\ge(q-1)F(t)$. Partitioning $n=b+t$ yields $(q-1)F(n)\le qF(b)$. The gap construction above gives $F(2n)\ge F(n)+F(b)$ and proves the lower bound.
+
+For the upper bound take $n=\lceil k/2\rceil$. Then $F(n)=n$ and $2n$ equals $k$ or $k+1$. Every $k$-term progression there has step one and passes through 2, so $F(2n)=2n-1$. If $k$ is a power of two the prime-power construction with $p=2$ attains this upper bound as a universal lower estimate. The prime comparison, all-length lower bound and initial interval values appear in the Lean file. [Proof](../tools/erdos142/Doubling.lean)
+
 ## What remains open
 
 Splitting into two intervals gives $F(2n)\le2F(n)$. The gap-packing proof gives no estimate tending to two at every scale, and even convergence to two would still leave the size of the density factor $F(n)/n$ undetermined. The all-length lower bounds complement existing team estimates on the frequency of dyadic density losses. [Team estimate on translated windows](https://github.com/witeg4/open-math-agents/blob/df24f64894e1600538c0f3ea3922f3326e53ee70/scripts/RankinWindows.md)

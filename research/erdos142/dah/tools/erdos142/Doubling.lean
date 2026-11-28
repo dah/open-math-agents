@@ -4,6 +4,7 @@ import Mathlib.Data.Finset.Image
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.NumberTheory.Bertrand
 import Mathlib.Tactic.Ring
 
 namespace Erdos142Doubling
@@ -419,5 +420,122 @@ theorem prime_dilation {k p t : ℕ} (hk : 1 < k) (hp : Nat.Prime p)
   have target : (m-1)*S.card ≤ m*kept.card := by omega
   rw [sc] at target
   exact target.trans (Nat.mul_le_mul_left m card)
+
+private theorem subadd_multiple {k : ℕ} (hk : 1 < k) (q n : ℕ) :
+    R k (q*n) ≤ q*R k n := by
+  induction q with
+  | zero =>
+    obtain ⟨S,hS,_,hc⟩ := attained hk 0
+    have bound := card_le_card hS
+    simpa [hc] using bound
+  | succ q ih =>
+    rw [Nat.succ_mul, Nat.succ_mul]
+    exact (subadd hk _ _).trans (Nat.add_le_add_right ih _)
+
+/-- After scaling to any prime between q and k, the unused intervals can
+cost at most one old extremal set apiece. -/
+theorem scale_before_prime {k p q : ℕ} (hp : Nat.Prime p) (hq : 1 ≤ q)
+    (hqp : q ≤ p) (hpk : p ≤ k) (n : ℕ) :
+    (q-1)*R k n ≤ R k (q*n) := by
+  have hk : 1 < k := hp.one_lt.trans_le hpk
+  have prime := prime_dilation (t := 1) hk hp (by simpa using hpk) n
+  simp only [pow_one] at prime
+  rw [Nat.mul_left_comm] at prime
+  have full := Nat.le_of_mul_le_mul_left prime hp.pos
+  have tail := subadd_multiple hk (p-q) n
+  have split := subadd hk (q*n) ((p-q)*n)
+  rw [← Nat.add_mul, show q+(p-q)=p by omega] at split
+  have pred : p-1=(q-1)+(p-q) := by omega
+  rw [pred,Nat.add_mul] at full
+  omega
+
+/-- Uniformly over n, the doubling factor is at least 2-1/(m-1)
+whenever k ≥ 2m and m ≥ 2. -/
+theorem long_progression_doubling {k m : ℕ} (hm : 2 ≤ m) (hk : 2*m ≤ k) (n : ℕ) :
+    (2*(m-1)-1)*R k n ≤ (m-1)*R k (2*n) := by
+  let q := m-1
+  let t := n/m
+  let b := n-t
+  have hq : 1 ≤ q := by dsimp [q]; omega
+  obtain ⟨p,hp,large,small⟩ := Nat.exists_prime_lt_and_le_two_mul q (by omega)
+  have hpk : p ≤ k := by dsimp [q] at small; omega
+  have kb : 1 < k := by omega
+  have len : q*t ≤ b := by
+    have h := Nat.mul_div_le n m
+    have id : q*t+t=m*t := by rw [← Nat.succ_mul, show q.succ=m by dsimp [q]; omega]
+    change m*t ≤ n at h
+    dsimp only [b]
+    omega
+  have earlier := (scale_before_prime hp hq large.le hpk t).trans (mono kb len)
+  have split := subadd kb b t
+  have tlen : t ≤ n := Nat.div_le_self n m
+  rw [show b+t=n by dsimp [b]; omega] at split
+  have part : (q-1)*R k n ≤ q*R k b := calc
+    _ ≤ (q-1)*(R k b+R k t) := Nat.mul_le_mul_left _ split
+    _ = (q-1)*R k b+(q-1)*R k t := Nat.mul_add _ _ _
+    _ ≤ (q-1)*R k b+R k b := Nat.add_le_add_left earlier _
+    _ = q*R k b := by rw [← Nat.succ_mul, show (q-1).succ=q by omega]
+  have grow := add_complement (by omega : 1 ≤ m) hk n
+  change (2*q-1)*R k n ≤ q*R k (2*n)
+  calc
+    _ = q*R k n + (q-1)*R k n := by rw [← Nat.add_mul, show q+(q-1)=2*q-1 by omega]
+    _ ≤ q*R k n+q*R k b := Nat.add_le_add_left part _
+    _ = q*(R k n+R k b) := (Nat.mul_add _ _ _).symm
+    _ ≤ _ := Nat.mul_le_mul_left _ grow
+
+/-- Every point is available before a first k-term progression fits. -/
+theorem full_before_length {n k : ℕ} (hk : 1 < k) (short : n < k) : R k n=n := by
+  obtain ⟨S,hs,_,sc⟩ := attained hk n
+  have ub := card_le_card hs
+  have free : NoStep (Icc 1 n) k := by
+    rintro ⟨x,d,hd,h⟩
+    have lo := (mem_Icc.mp (h 0 (by omega))).1
+    have hi := (mem_Icc.mp (h (k-1) (by omega))).2
+    have span := Nat.mul_le_mul_left (k-1) (show 1 ≤ d by omega)
+    simp only [Nat.zero_mul,Nat.add_zero,Nat.mul_one] at *
+    omega
+  have lb := cap hk (show Icc 1 n ⊆ Icc 1 n from fun _ h => h) free
+  apply Nat.le_antisymm
+  · simpa [sc] using ub
+  · simpa using lb
+
+/-- At the first one or two lengths permitting a k-term progression,
+deleting 2 hits every such progression. -/
+theorem first_loss {k N : ℕ} (hk : 3 ≤ k) (lo : k ≤ N) (hi : N ≤ k+1) :
+    R k N=N-1 := by
+  have kb : 1 < k := by omega
+  obtain ⟨S,hs,fS,sc⟩ := attained kb N
+  have proper : S ≠ Icc 1 N := by
+    rintro rfl
+    apply fS
+    refine ⟨1,1,by decide,?_⟩
+    intro i lt
+    apply mem_Icc.mpr
+    simp only [Nat.mul_one]
+    omega
+  have upper := card_lt_card (ssubset_of_subset_of_ne hs proper)
+  have two : 2 ∈ Icc 1 N := mem_Icc.mpr ⟨by decide,by omega⟩
+  let A := (Icc 1 N).erase 2
+  have free : NoStep A k := by
+    rintro ⟨x,d,hd,h⟩
+    have first := mem_erase.mp (h 0 (by omega))
+    have last := mem_erase.mp (h (k-1) (by omega))
+    have start := (mem_Icc.mp first.2).1
+    have finish := (mem_Icc.mp last.2).2
+    simp only [Nat.zero_mul,Nat.add_zero] at first start
+    have step : d=1 := by
+      by_contra diff
+      have lower := Nat.mul_le_mul_left (k-1) (show 2 ≤ d by omega)
+      omega
+    subst d
+    simp only [Nat.mul_one] at finish
+    have xone : x=1 := by omega
+    have hit := (mem_erase.mp (h 1 (by omega))).1
+    omega
+  have lower := cap kb (erase_subset 2 (Icc 1 N)) free
+  have ac : A.card=N-1 := by simp [A,card_erase_of_mem two]
+  rw [ac] at lower
+  simp [sc] at upper
+  omega
 
 end Erdos142Doubling

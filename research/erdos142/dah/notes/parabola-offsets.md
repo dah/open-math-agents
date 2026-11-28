@@ -47,4 +47,6 @@ Roth's theorem gives $L_n\to\infty$. Thus $\log(N/|A|)/L_N\to1$ and $\log(F(N)/|
 
 Consequently, having the correct leading logarithm of extremal density permits examples where **every** odd shift in this growing range forces deletion of a fixed positive fraction in the two-copy construction. Whether one can find an exceptional shift for a set of size $(1-o(1))F(N)$ remains open.
 
+Using these configurations as outer rows for independent affine copies of the team's sets strengthens the range to every $h\le N/1000$ at each sufficiently large $N$. [Linear-range result](matchings-at-linear-shifts.md)
+
 The checker verifies the entire integer set is progression-free and constructs and checks a disjoint matching at every single shift. Run `python3 tools/erdos142/parabola_offsets.py --max-prime 47`. For $p=47$ it checks all 2,209 shifts on 1,504 points. The smallest matching returned has six supports. These are witnessed matchings and can be smaller than the maximum. [Reproducible checker](../tools/erdos142/parabola_offsets.py)

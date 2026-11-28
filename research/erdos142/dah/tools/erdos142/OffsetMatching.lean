@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Data.Finset.Max
 
@@ -129,14 +130,13 @@ theorem deficit_forces_matching {n h : ℕ} (odd : h%2=1) (A : Finset ℕ)
   have divide := rothNumberNat_add_le (2*n) (h-1)
   omega
 
-/-- Extract disjoint supports from indexed tuples of bounded degree. Different
-tuples may have the same support and a tuple can have repeated coordinates. -/
-theorem bounded_degree_matching {ι : Type*} [DecidableEq ι] (T : Finset ι)
-    (support : ι → Finset ℕ) (r d : ℕ)
+private theorem matching_cover {ι : Type*} [DecidableEq ι] (T : Finset ι)
+    (support : ι → Finset ℕ) (r : ℕ)
     (nonempty : ∀ t ∈ T, (support t).Nonempty)
-    (arity : ∀ t ∈ T, (support t).card ≤ r)
-    (degree : ∀ x, (T.filter fun t => x ∈ support t).card ≤ d) :
-    ∃ M ⊆ T.image support, Matching M ∧ T.card ≤ r*d*M.card := by
+    (arity : ∀ t ∈ T, (support t).card ≤ r) :
+    ∃ M ⊆ T.image support, Matching M ∧
+      (M.biUnion id).card ≤ M.card*r ∧
+      T.card ≤ ∑ x ∈ M.biUnion id, (T.filter fun t => x ∈ support t).card := by
   classical
   obtain ⟨M,sub,hmatch,maximal⟩ := maximal_matching (T.image support)
   refine ⟨M,sub,hmatch,?_⟩
@@ -160,12 +160,51 @@ theorem bounded_degree_matching {ι : Type*} [DecidableEq ι] (T : Finset ι)
     · obtain ⟨x,xt,xe⟩ := not_disjoint_iff.mp overlap
       exact mem_biUnion.mpr ⟨x, mem_biUnion.mpr ⟨e,he,xe⟩,
         mem_filter.mpr ⟨ht,xt⟩⟩
+  refine ⟨rows,?_⟩
   calc
     _ ≤ (U.biUnion incident).card := card_le_card cover
     _ ≤ ∑ x ∈ U, (incident x).card := card_biUnion_le
+
+/-- Extract disjoint supports from indexed tuples of bounded degree. Different
+tuples may have the same support and a tuple can have repeated coordinates. -/
+theorem bounded_degree_matching {ι : Type*} [DecidableEq ι] (T : Finset ι)
+    (support : ι → Finset ℕ) (r d : ℕ)
+    (nonempty : ∀ t ∈ T, (support t).Nonempty)
+    (arity : ∀ t ∈ T, (support t).card ≤ r)
+    (degree : ∀ x, (T.filter fun t => x ∈ support t).card ≤ d) :
+    ∃ M ⊆ T.image support, Matching M ∧ T.card ≤ r*d*M.card := by
+  obtain ⟨M,sub,hmatch,rows,cover⟩ := matching_cover T support r nonempty arity
+  refine ⟨M,sub,hmatch,?_⟩
+  let U := M.biUnion id
+  calc
+    T.card ≤ ∑ x ∈ U, (T.filter fun t => x ∈ support t).card := cover
     _ ≤ ∑ _x ∈ U, d := sum_le_sum (fun x _ => degree x)
     _ = U.card*d := by simp
     _ ≤ M.card*r*d := Nat.mul_le_mul_right _ rows
     _ = _ := by simp [Nat.mul_comm, Nat.mul_left_comm]
+
+/-- A maximal matching pays for all indexed tuples using the second moment of
+the vertex degrees. Shift labels can be included in the vertex encoding. -/
+theorem second_moment_matching {ι : Type*} [DecidableEq ι] (T : Finset ι)
+    (support : ι → Finset ℕ) (r : ℕ)
+    (nonempty : ∀ t ∈ T, (support t).Nonempty)
+    (arity : ∀ t ∈ T, (support t).card ≤ r) :
+    ∃ M ⊆ T.image support, Matching M ∧
+      T.card^2 ≤ M.card*r*∑ x ∈ T.biUnion support, (T.filter fun t => x ∈ support t).card^2 := by
+  classical
+  obtain ⟨M,sub,hmatch,rows,cover⟩ := matching_cover T support r nonempty arity
+  refine ⟨M,sub,hmatch,?_⟩
+  let U := M.biUnion id
+  let d := fun x => (T.filter fun t => x ∈ support t).card
+  have included : U ⊆ T.biUnion support := by
+    intro x hx
+    obtain ⟨e,he,xe⟩ := mem_biUnion.mp hx
+    obtain ⟨t,ht,rfl⟩ := mem_image.mp (sub he)
+    exact mem_biUnion.mpr ⟨t,ht,xe⟩
+  calc
+    T.card^2 ≤ (∑ x ∈ U, d x)^2 := Nat.pow_le_pow_left cover _
+    _ ≤ U.card*∑ x ∈ U, (d x)^2 := sq_sum_le_card_mul_sum_sq
+    _ ≤ M.card*r*∑ x ∈ T.biUnion support, (d x)^2 :=
+      Nat.mul_le_mul rows (sum_le_sum_of_subset_of_nonneg included (by intros; omega))
 
 end Erdos142Offset
