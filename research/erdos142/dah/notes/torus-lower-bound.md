@@ -81,6 +81,8 @@ With $\delta=\sqrt d\,N^{-1/(2d)}/8$, the correction is at most $\delta$ for all
 
 The same three-term-free sets give arbitrarily large equality examples for a sharp refinement of the team's finite extraction inequality. [Proof and examples](finite-progression-extraction.md)
 
+Every two-dimensional block with strict midpoint convexity for distinct endpoints has area at most $19/49$. Two independent finite checks establish the seven-by-seven obstruction used in the proof. [Area obstruction](midpoint-block-obstruction.md)
+
 ## An improvement checked end to end in Lean
 
 Set $a=\log(400/117)$. For every integer $N\ge2$ the kernel checks the explicit bound
