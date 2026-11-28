@@ -33,30 +33,38 @@ $$
 $$
 Take $n$ to be a nearest integer to $\sqrt{2\log N/\log(9/5)}$. Then $\delta\to0$, rounding changes the exponent by $O(1/n)$, and $\sqrt n\asymp(\log N)^{1/4}$.
 
-## Optimality among two antipodal arcs
+## Optimality among all unions of two arcs
 
-Suppose the arcs have radii $a\ge b>0$ about $0$ and $1/2$, are disjoint, and admit any bounded measurable height $F$ satisfying
+The measure $5/9$ is best possible among **all** unions of two disjoint open arcs for the four-point height inequality used here. The centers may be anywhere. More precisely, let $T$ be such a union and suppose a bounded measurable $F:T\to\mathbb R$ satisfies
 $$
- F(t_0)+F(t_3)-F(t_1)-F(t_2)\ge c\|q h\|_{\mathbb T}^2
+ F(t_0)+F(t_3)-F(t_1)-F(t_2)\ge c\|qh\|_{\mathbb T}^2
 $$
-for all four-term progressions of step $h$ in their union, with $c>0$ and nonzero integer $q$. Then $a\le1/6$ and $a+3b\le1/2$. In particular $2(a+b)\le5/9$. The arcs above attain this maximum.
+for all four-term progressions of step $h$ in $T$, where $c>0$ and $q$ is any nonzero integer. Then $\mu(T)\le5/9$.
 
-It suffices to exclude strict violations. Shorten both arcs by a sufficiently small $\eta>0$ that the proposed strict violation persists. Convolve $F$ with a nonnegative smooth kernel of integral one supported in $(-\eta,\eta)$, extending $F$ arbitrarily off the original arcs. Every common shift in that range preserves the progression and its step and stays in the original arcs. The smoothed height therefore satisfies the same inequality on the shortened arcs. Use $a,b$ for their radii and $F_0(u)=F(u)$, $F_1(u)=F(1/2+u)$ for their smooth heights.
+Suppose the measure exceeds $5/9$. Shorten both arcs by a sufficiently small amount so their combined measure still exceeds $5/9$. Convolution with a nonnegative, compactly supported smooth kernel of integral one gives a smooth height on the shortened arcs with the same inequality. Indeed a sufficiently small common shift of any four selected points stays in the original arcs and preserves their step. Write $L\ge S>0$ for the shortened arc lengths and retain the notation $F$.
 
-Ordinary progressions of sufficiently small step $h$ through an interior point $u$ give $2F_0''(u)\ge c q^2$ by Taylor expansion. Thus $F_0'$ is strictly increasing. For $|u|<b$, the progression $u,\,1/2+u+h,\,u+2h,\,1/2+u+3h$ has nonnegative height surplus for both signs of sufficiently small $h$. Its surplus vanishes at zero, so the derivative there vanishes. This gives $F_1'(u)=F_0'(u)$. In particular $F_1=F_0+C$ on $(-b,b)$.
+**Local convexity.** Apply the inequality to ordinary progressions of small real step $h$ near an interior point $t$. Taylor expansion gives $2F''(t)\ge c q^2$, so $F'$ is strictly increasing on each arc. At any $t$ for which $t,t+1/2$ are interior, consider the progression of step $1/2+h$ starting at $t$. Its surplus is zero at $h=0$ and nonnegative on both sides, so differentiation gives $F'(t)=F'(t+1/2)$. If an arc had length greater than $1/2$, these two derivatives could be taken within the same ordinary arc. Hence $L\le1/2$.
 
-If $a>1/6$, then for every $u$ sufficiently close to zero the three points $1/2+u$, $1/6+u$ and $-1/6+u$ form a complete orbit under adding $1/3$ in the union. Starting the four-term progression at each of its three points gives three nonnegative height surpluses with sum zero. All three heights must coincide. Thus $F_0(1/6+u)=F_0(-1/6+u)$ on an open interval, contrary to the strict increase of $F_0'$.
+**The two gaps.** We show that each gap has length at least $\min(S,1/4)$. Orient the circle so the long arc is $(0,L)$ and the short one is $(L+g,L+g+S)$, with $g$ the gap under consideration. Reversing orientation allows either gap. If $g<\min(S,1/4)$, the folded short interval $(L+g-1/2,L+g+S-1/2)$ overlaps $(0,L)$, since $g<1/2$ and $L+S>1/2$. The two local heights have equal derivative on this overlap by the half-step identity. After subtracting a constant from the folded short-arc height, they give a single smooth strictly convex function $f$ on their union.
 
-If $a+3b>1/2$, choose
+Choose $h$ just above $g$ with $h<\min(S,1/4)$ and $3h<g+L+S$. There is an $x$ with $x,x+h$ in the long arc and $x+2h,x+3h$ in the short arc. Indeed the allowable starts form the intersection of $(0,L-h)$ and $(L+g-2h,L+g+S-3h)$, which is nonempty by these inequalities. Set $y=x+2h-1/2<x$. The original height surplus equals
 $$
- \max(0,1/2-a-b)<s<\min(2b,1/4),\qquad t=2s-1/2<0.
+ [f(y+h)-f(y)]-[f(x+h)-f(x)]<0
 $$
-The interval for $s$ is nonempty because $a\ge b$ and $a+3b>1/2$. There is a $v$ such that $v,v+s\in(-a,a)$ and $v+t,v+t+s\in(-b,b)$. Indeed, the possible values of $v$ form the intersection of two intervals with centers $-s/2$ and $-s/2-t$ and radii $a-s/2,b-s/2$, and $|t|<a+b-s$. The four points $v, v+s, 1/2+v+t, 1/2+v+t+s$ now form a progression of step $s$. The two appearances of $C$ in its height surplus cancel. The resulting surplus is
+because $f'$ is strictly increasing. This proves the gap claim. The two gaps total less than $1/2$, so $S<1/4$ and both gaps have length at least $S$. In particular $L+3S\le1$. If $L\le1/3$, then $L+S\le(1+2L)/3\le5/9$. Thus $L>1/3$.
+
+**The order-three orbit.** Whenever $0<t<L-1/3$, the points $t,t+1/3$ lie on the long arc. Their third orbit point $t+2/3$ ranges over $(2/3,L+1/3)$. If the short arc intersected that open interval, a whole interval of such translates would lie in $T$. Starting the progression at each of the three points gives three nonnegative surpluses summing to zero, which forces all three heights to coincide. Differentiating $F(t)=F(t+1/3)$ on this interval contradicts strict convexity on the long arc. The short arc therefore avoids $(2/3,L+1/3)$. Reflect across the long arc's midpoint if necessary to arrange that the short arc ends at or before $2/3$. Its right endpoint is at least $L+2S$ by the gap claim. Hence $L+2S\le2/3$ and $L+S>5/9$ imply $L>4/9$.
+
+**A six-point obstruction.** In units of $1/12$, consider the three modular four-term progressions
 $$
- [F_0(v+t+s)-F_0(v+t)]-[F_0(v+s)-F_0(v)]<0
+ (0,1,2,3),\qquad (1,3,5,7),\qquad (2,7,0,5).
 $$
-because $s>0$, $t<0$ and $F_0'$ is strictly increasing. This proves the second restriction and completes the optimality argument.
+Every point appears equally often as an outer and an inner term in these three progressions. The three height surpluses identically sum to zero, even after any common translation. If the five grid positions indexed by $0,1,2,3,5$ are on the long arc in this ordinary order, then the surplus of the first progression is strictly positive by convexity. All six positions therefore cannot lie in $T$. For $0<t<L-5/12$ the five long-arc positions $t,t+1/12,t+2/12,t+3/12,t+5/12$ all qualify. It follows that the short arc avoids $(7/12,L+1/6)$. This is a nonempty interval since $L>4/9$.
+
+If the short arc ends at or before $7/12$, then $L+2S\le7/12$ and $L\le1/2$ give $L+S\le13/24<5/9$. If it begins at or after $L+1/6$, then its endpoint at or before $2/3$ gives $L+S\le1/2$. Both alternatives contradict the assumed measure. This proves the universal two-arc bound.
 
 ## Verification
 
 Lean 4.33.1 checks the classification, the height inequality and the congruence for the doubled step in units of $1/18$. The audit of the two main declarations returned only `propext`, `Classical.choice` and `Quot.sound`. A separate integer checker enumerated every ordered modular four-term progression in the selected arcs across every cyclic group of order 2 through 180. It verified 200,283 progressions, of which 192,523 lifted ordinarily and 7,760 had both outer points on the short arc. Run `python3 tools/erdos142/check_four_torus.py --max-modulus 180`. The product-shell, volume and translation steps above are written proofs. [Lean geometry](../tools/erdos142/FourTorus.lean) · [Exhaustive checker](../tools/erdos142/check_four_torus.py)
+
+For the optimality proof Lean also checks the six-point cancellation and the final implications between the rational length inequalities. The smoothing, derivative comparison and gap arguments are given above. Run `python3 tools/erdos142/check_torus_lean.py` from the research checkout to rebuild and audit the combined three-, four- and longer-progression certificates. Use `--project` to specify the pinned formal-conjectures checkout if it is outside the default location. [Clean replay](../tools/erdos142/check_torus_lean.py)

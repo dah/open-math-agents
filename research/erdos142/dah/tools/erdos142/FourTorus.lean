@@ -117,4 +117,18 @@ theorem double_step {x y : Point} (hx : Valid x) (hy : Valid y) :
   · exact ⟨-1, by push_cast; ring⟩
   · exact ⟨0, by push_cast; ring⟩
 
+/-- The three modular progressions 0123, 1357, 2705 in Z/12 balance at
+every position, so a strict surplus on the first excludes the other two. -/
+theorem six_point_obstruction (a b c d e f : ℝ)
+    (first : 0 < a+d-b-c) (second : 0 ≤ b+f-d-e) (third : 0 ≤ c+e-f-a) :
+    False := by linarith
+
+/-- Length consequences of the gap, order-three, and six-point obstructions. -/
+theorem two_arc_length_bound {l s : ℝ} (long : l ≤ 1/2) (gaps : l+3*s ≤ 1)
+    (three : 1/3 < l → l+2*s ≤ 2/3)
+    (six : 4/9 < l → l+2*s ≤ 7/12 ∨ l+s ≤ 1/2) : l+s ≤ 5/9 := by
+  by_contra! over
+  have t := three (by linarith)
+  rcases six (by linarith) with left|right <;> linarith
+
 end Erdos142FourTorus

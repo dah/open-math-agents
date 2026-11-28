@@ -1,4 +1,4 @@
-"""Build and audit the integer lower-bound proof in a pinned Lean project."""
+"""Build and audit the three-term integer bound and the longer circle lifts."""
 
 import os
 from argparse import ArgumentParser
@@ -8,7 +8,10 @@ from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 
 
-MODULES = ("TorusBlock", "TorusTransfer", "TorusGrid", "TorusPacking", "TorusIntegerBound", "TorusAsymptotic")
+MODULES = (
+    "TorusBlock", "TorusTransfer", "TorusGrid", "TorusPacking", "TorusIntegerBound",
+    "TorusAsymptotic", "FourTorus", "IntervalLifts",
+)
 THEOREMS = (
     "Erdos142Torus.linear_gap_height",
     "Erdos142Torus.area_optimized",
@@ -17,6 +20,11 @@ THEOREMS = (
     "Erdos142Integer.roth_lower",
     "Erdos142Integer.explicit_lower",
     "Erdos142Integer.strict_constant",
+    "Erdos142FourTorus.four_height",
+    "Erdos142FourTorus.five_lift",
+    "Erdos142FourTorus.six_point_obstruction",
+    "Erdos142FourTorus.two_arc_length_bound",
+    "Erdos142Interval.real_lift",
 )
 
 
@@ -44,7 +52,8 @@ def main():
             command = [lean, "-DwarningAsError=true", "-R", str(source), "-o",
                        str(Path(output) / f"{module}.olean"), str(source / f"{module}.lean")]
             run(command, cwd=project, env=env, check=True)
-        statements = ["import TorusAsymptotic", *(f"#print axioms {name}" for name in THEOREMS)]
+        statements = ["import TorusAsymptotic", "import FourTorus", "import IntervalLifts",
+                      *(f"#print axioms {name}" for name in THEOREMS)]
         audit = check_output([lean, "-DwarningAsError=true", "--stdin"], cwd=project, env=env,
                              input="\n".join(statements) + "\n", text=True)
         for name in THEOREMS:
