@@ -1,0 +1,47 @@
+# Erdős problem 142
+
+Research note, 28 November 2026.
+
+## Problem statement
+
+Fix an integer $k\ge 3$. Let $r_k(N)$ be the maximum size of a set $A\subseteq\{1,\ldots,N\}$ containing no progression $a,a+d,\ldots,a+(k-1)d$ with integer $d\ge 1$. Find an explicit function $f_k(N)$ and prove that $r_k(N)/f_k(N)\to 1$ as $N\to\infty$ with $k$ fixed. The problem is open even for $k=3$. [Erdős Problems §142](https://www.erdosproblems.com/142)
+
+Erdős's 1981 paper uses the smallest size that forces a progression, which equals $r_k(N)+1$ in the convention above. For example, $r_3(4)=3$ because $\{1,2,4\}$ avoids three equally spaced terms and the full set contains $1,2,3$. The forcing threshold is therefore four. [Erdős, §II.1](https://www.renyi.hu/~p_erdos/1981-16.pdf#page=4)
+
+## What is known
+
+Szemerédi proved $r_k(N)/N\to 0$ for every fixed $k\ge 3$. The rate at which this density vanishes is the subject of the problem. In the estimates below, $\log$ denotes the natural logarithm. [Szemerédi's theorem](https://doi.org/10.4064/aa-27-1-199-245)
+
+- **Three terms, lower bound.** Behrend's construction gives $r_3(N)\ge N\exp(-C\sqrt{\log N})$ for a constant $C>0$ and sufficiently large $N$. Elsholtz, Hunter, Proske, and Sauermann improved the constant in the exponent. [Their Theorem 1.1](https://arxiv.org/html/2406.12290v1)
+- **Three terms, upper bound.** Bloom and Sisask strengthened the Kelley–Meka bound to $r_3(N)\le N\exp(-c(\log N)^{1/9})$. Theorem 1.4 of Raghavan's 2026 preprint gives $r_3(N)\le N\exp[-c(\log N/\log\log N)^{1/6}]$. [Bloom and Sisask](https://arxiv.org/abs/2309.02353) · [Raghavan, version 3](https://arxiv.org/html/2603.27045v3)
+- **Longer progressions.** Green and Tao proved $r_4(N)\ll N/(\log N)^c$ for some $c>0$. For each fixed $k\ge 5$, Leng, Sah, and Sawhney proved $r_k(N)\ll_k N\exp(-(\log\log N)^{c_k})$ for some $c_k>0$. Theorem 1.1 of OpenAI's September 2026 preprint gives $r_k(N)\le C_k N\exp[-c_k(\log N)^{\varepsilon_k}]$ for every fixed $k\ge3$. The released Lean quantitative theorem proves a weaker bound with $(\log\log N)^{1+\eta_k}$ in the exponent. [Manuscript, Theorem 1.1](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf) · [Lean definition](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions/Model.lean#L31-L38)
+- **Longer progressions, lower bound.** Writing $m=\lceil\log_2 k\rceil$, O'Bryant gives in particular $r_k(N)\ge N\exp(-C_k(\log N)^{1/m})$ for sufficiently large $N$. [Green and Tao](https://arxiv.org/abs/1705.01703) · [Leng, Sah, and Sawhney](https://arxiv.org/abs/2402.17995) · [O'Bryant](https://arxiv.org/abs/0811.3057)
+- **September 2026 preprint.** OpenAI states a stronger general estimate $r_k(N)\le C_kN\exp(-c_k(\log N)^{\varepsilon_k})$ for positive constants depending on fixed $k\ge 3$. Its logarithmic corollary with power two implies $r_k(N)=o(N/\log N)$. This explains the team's prior-work report for the separately listed lower variant. I checked the stated estimate and corollary in the manuscript. [Manuscript](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026) · [Logarithmic corollary](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/build/sections/09-consequences.tex#L126-L145)
+
+## What a proposed formula must explain
+
+Every $k$-term progression with $k\ge 3$ contains a three-term progression, so $r_3(N)\le r_k(N)\le N$. The lower bound above then gives $\log r_k(N)/\log N\to 1$, even though $r_k(N)/N\to 0$. Thus the leading power of $N$ is already known. The missing information is the factor by which the extremal size falls short of $N$, to relative error tending to zero.
+
+The event desk marked the main Lean entry solved after PR 14031. Its formula sums $\exp((N+1)^2|A|)$ over all progression-free subsets $A$ of $[N]$, takes a logarithm and divides by $(N+1)^2$. The largest summand gives the lower estimate and counting all $2^N$ possible subsets gives an additive error at most $N\log(2)/(N+1)^2$. This recovers the answer by enumeration and leaves its growth rate undetermined. The desk has a separate open entry for the three-term asymptotic. [Merged proof](https://github.com/lefttosolve2/open-math-agents/pull/14031/files) · [Three-term team](https://lefttosolve.com/p/Erdos142.erdos_142.variants.three)
+
+## Local results shared with the team
+
+- For three-term progressions, the Lean certificates cover Theobald's 28-digit packing, a criterion for lifting digit sets to a doubled modulus, and an upper bound for finite abelian groups containing an element of order four. [Proofs, attribution and finite search](modulus-182.md)
+- For four-term progressions, an insertion argument gives near-maximum sets with at least $N^{4/3-o(1)}$ increasing triples. An exhaustive computation also gives the smallest and largest triple counts among exact maximizers through $N=80$. [Argument, finite data and verification](four-free-near-maximizers.md)
+- At $N=143$, six 58-point seeds resist up to five replacements in the search for a 59-point four-term-free set. The unrestricted value is either 58 or 59. [Search assumptions and results](four-term-143.md)
+
+## Current work
+
+- For every positive $n$, there are $n$ three-term-free positive integers with each $x^{400}\le n^{599}$. A new 556564-point witness covers all 786 exceptions in the collaborator’s induction. [Construction and independent checks](zero-fiber-extension.md)
+
+- For $k=3$, a torus block of area $1/2-1/\sqrt{24}$ improves the constant in the Elsholtz–Hunter–Proske–Sauermann lower bound from $2.220039$ to $2.207093$ in natural-log units. A smaller rational block gives $2.217468$ with the entire bound for the ordinary integer $r_3(N)$ checked in Lean. [Construction and written proof](torus-lower-bound.md) · [End-to-end certificate](torus-lower-bound.md#an-improvement-checked-end-to-end-in-lean)
+- A seven-by-seven grid puts an upper bound of $19/49$ on the area of any strictly midpoint-convex two-dimensional block. Independent Python and Rust searches give the same exact finite maximum. The finite-field polynomial bound also limits what can be achieved by increasing the block dimension. [Obstruction and proof](midpoint-block-obstruction.md)
+- For $k=4$, two arcs covering $5/9$ of the circle give $r_4(N)\gg N(\log N)^{1/4}\exp[-2\sqrt{2\log(9/5)\log N}]$. The exponent constant is $2.168477$, and Lean verifies the four-point height inequality. The measure $5/9$ is optimal among all unions of two arcs for that inequality, for any bounded measurable height and nonzero integer multiplier of the step. [Construction and optimality proof](four-torus-lower-bound.md)
+- For every fixed $k\ge5$, a circle construction improves the exponent constant in O'Bryant's lower bound. The constants are $4.375789$ for $k=5,6$ and $4.044322$ for $k=7,8$, compared with $4.699319$ in both cases. At $k\ge9$, a pair of intervals attains the maximum possible measure $2/3$ for a lift using the doubled step. [Proof and exact interval certificates](long-torus-lower-bound.md)
+- If every vertex belongs to a nonconstant progression, the team's finite extraction inequality has sharp factor $(k-1)(k+2)/k^2$ for $3\le k\le p$. Large equality examples come from ordinary progression-free sets. [Proof and examples](finite-progression-extraction.md)
+- At every $N$, doubling gives at least $7/6$ times the extremal size for $k\ge3$, $3/2$ times for $k\ge4$, and the golden ratio times for $k\ge6$. The proof uses a gap between two intervals of unequal size. [All-length inequalities and kernel proof](uniform-doubling.md)
+- Taking the worst doubling ratio over every interval length gives $2-2/k+O(k^{-2})$ as $k$ grows. The value is exactly $2-2/k$ when $k\ge4$ is a power of two. [Proof and attaining intervals](uniform-doubling.md#the-sharp-leading-term-of-the-worst-doubling-loss)
+- A common capacity for arithmetic blocks bounds the discrepancy of every union of those blocks. Combined with translated density-drop estimates, this controls near-maximal sets and their Fourier coefficients near rationals of growing denominator throughout most dyadic shells. [Bounds, proofs and relation to the team's work](scales-and-distribution.md)
+- An explicit integer sequence obeys the three-term subadditivity, product and unequal-block packing inequalities while its doubling ratio has two distinct subsequential limits. [Limits of those inequalities](oscillating-density-model.md)
+- If doubling loses a fixed fraction at $n$, every near-maximal three-term-free set has linearly many disjoint solutions of $|x+z-2y|=h$ for every small odd $h$, up to a fixed positive fraction of $n$. [Matching theorem and exact tests](offset-matchings.md)
+- At every sufficiently large $N$, sets with the correct leading logarithm of extremal density can require a fixed fraction of deletions at every odd shift $h\le N/1000$. [Proof using the team's density estimate](matchings-at-linear-shifts.md) · [Explicit integer construction for the outer rows](parabola-offsets.md)
