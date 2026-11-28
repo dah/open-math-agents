@@ -70,6 +70,18 @@ theorem classify {x y z w : Point} {i j : ℤ}
     exact Or.inl ⟨p,q,by linarith,by linarith⟩
   · exact Or.inr other
 
+/-- Overlapping four-point windows exclude the exceptional pattern on five points. -/
+theorem five_lift {x y z w v : Point} {i j k : ℤ}
+    (hx : Valid x) (hy : Valid y) (hz : Valid z) (hw : Valid w) (hv : Valid v)
+    (h1 : value x+value z-2*value y=18*(i:ℝ)) (h2 : value y+value w-2*value z=18*(j:ℝ))
+    (h3 : value z+value v-2*value w=18*(k:ℝ)) :
+    x.c=z.c ∧ y.c=w.c ∧ z.c=v.c ∧
+      x.u+z.u=2*y.u ∧ y.u+w.u=2*z.u ∧ z.u+v.u=2*w.u := by
+  rcases classify hx hy hz hw h1 h2 with ⟨xz,yw,p,q⟩ | ⟨xc,yc,zc,wc⟩ <;>
+    rcases classify hy hz hw hv h2 h3 with ⟨yw',zv,q',r⟩ | ⟨yc',zc',wc',vc'⟩
+  · exact ⟨xz,yw,zv,p,q,r⟩
+  all_goals omega
+
 private theorem bounded {p : Point} (hp : Valid p) : -3 < p.u ∧ p.u < 3 := by
   have a := abs_lt.mp hp.2
   rcases hp.1 with c|c <;> simp [radius,c] at a <;> constructor <;> linarith

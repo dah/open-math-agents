@@ -1,4 +1,4 @@
-"""Check the two-arc inequality on every cyclic grid up to a chosen order."""
+"""Check the four-term inequality and five-term lift on each cyclic grid."""
 
 from argparse import ArgumentParser
 
@@ -16,7 +16,7 @@ def grid_point(j, modulus):
 
 def check(modulus):
     arc = [grid_point(j, modulus) for j in range(modulus)]
-    regular = exceptional = 0
+    regular = exceptional = five_term = 0
     for start, x in enumerate(arc):
         if x is None:
             continue
@@ -33,20 +33,29 @@ def check(modulus):
             doubled = 2 * (y[1] - x[1])
             assert (doubled - 4 * step) % (2 * modulus) == 0
             assert doubled**2 <= x[2] + w[2] - y[2] - z[2]
-    return regular, exceptional
+            v = arc[(start + 4 * step) % modulus]
+            if v is not None:
+                points = (x, y, z, w, v)
+                for left, middle, right in zip(points, points[1:], points[2:]):
+                    assert left[0] == right[0]
+                    assert left[1] + right[1] == 2 * middle[1]
+                five_term += 1
+    return regular, exceptional, five_term
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--max-modulus", type=int, default=180)
     args = parser.parse_args()
-    ordinary = exceptional = 0
+    ordinary = exceptional = five_term = 0
     for modulus in range(2, args.max_modulus + 1):
-        a, b = check(modulus)
+        a, b, c = check(modulus)
         ordinary += a
         exceptional += b
+        five_term += c
     print(f"Moduli 2 through {args.max_modulus}: {ordinary} ordinary lifts, {exceptional} exceptional.")
     print(f"Checked {ordinary+exceptional} ordered modular four-term progressions.")
+    print(f"Checked all {five_term} ordered modular five-term progressions lift.")
 
 
 if __name__ == "__main__":

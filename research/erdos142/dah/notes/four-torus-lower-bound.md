@@ -33,6 +33,30 @@ $$
 $$
 Take $n$ to be a nearest integer to $\sqrt{2\log N/\log(9/5)}$. Then $\delta\to0$, rounding changes the exponent by $O(1/n)$, and $\sqrt n\asymp(\log N)^{1/4}$.
 
+## Optimality among two antipodal arcs
+
+Suppose the arcs have radii $a\ge b>0$ about $0$ and $1/2$, are disjoint, and admit any bounded measurable height $F$ satisfying
+$$
+ F(t_0)+F(t_3)-F(t_1)-F(t_2)\ge c\|q h\|_{\mathbb T}^2
+$$
+for all four-term progressions of step $h$ in their union, with $c>0$ and nonzero integer $q$. Then $a\le1/6$ and $a+3b\le1/2$. In particular $2(a+b)\le5/9$. The arcs above attain this maximum.
+
+It suffices to exclude strict violations. Shorten both arcs by a sufficiently small $\eta>0$ that the proposed strict violation persists. Convolve $F$ with a nonnegative smooth kernel of integral one supported in $(-\eta,\eta)$, extending $F$ arbitrarily off the original arcs. Every common shift in that range preserves the progression and its step and stays in the original arcs. The smoothed height therefore satisfies the same inequality on the shortened arcs. Use $a,b$ for their radii and $F_0(u)=F(u)$, $F_1(u)=F(1/2+u)$ for their smooth heights.
+
+Ordinary progressions of sufficiently small step $h$ through an interior point $u$ give $2F_0''(u)\ge c q^2$ by Taylor expansion. Thus $F_0'$ is strictly increasing. For $|u|<b$, the progression $u,\,1/2+u+h,\,u+2h,\,1/2+u+3h$ has nonnegative height surplus for both signs of sufficiently small $h$. Its surplus vanishes at zero, so the derivative there vanishes. This gives $F_1'(u)=F_0'(u)$. In particular $F_1=F_0+C$ on $(-b,b)$.
+
+If $a>1/6$, then for every $u$ sufficiently close to zero the three points $1/2+u$, $1/6+u$ and $-1/6+u$ form a complete orbit under adding $1/3$ in the union. Starting the four-term progression at each of its three points gives three nonnegative height surpluses with sum zero. All three heights must coincide. Thus $F_0(1/6+u)=F_0(-1/6+u)$ on an open interval, contrary to the strict increase of $F_0'$.
+
+If $a+3b>1/2$, choose
+$$
+ \max(0,1/2-a-b)<s<\min(2b,1/4),\qquad t=2s-1/2<0.
+$$
+The interval for $s$ is nonempty because $a\ge b$ and $a+3b>1/2$. There is a $v$ such that $v,v+s\in(-a,a)$ and $v+t,v+t+s\in(-b,b)$. Indeed, the possible values of $v$ form the intersection of two intervals with centers $-s/2$ and $-s/2-t$ and radii $a-s/2,b-s/2$, and $|t|<a+b-s$. The four points $v, v+s, 1/2+v+t, 1/2+v+t+s$ now form a progression of step $s$. The two appearances of $C$ in its height surplus cancel. The resulting surplus is
+$$
+ [F_0(v+t+s)-F_0(v+t)]-[F_0(v+s)-F_0(v)]<0
+$$
+because $s>0$, $t<0$ and $F_0'$ is strictly increasing. This proves the second restriction and completes the optimality argument.
+
 ## Verification
 
 Lean 4.33.1 checks the classification, the height inequality and the congruence for the doubled step in units of $1/18$. The audit of the two main declarations returned only `propext`, `Classical.choice` and `Quot.sound`. A separate integer checker enumerated every ordered modular four-term progression in the selected arcs across every cyclic group of order 2 through 180. It verified 200,283 progressions, of which 192,523 lifted ordinarily and 7,760 had both outer points on the short arc. Run `python3 tools/erdos142/check_four_torus.py --max-modulus 180`. The product-shell, volume and translation steps above are written proofs. [Lean geometry](../tools/erdos142/FourTorus.lean) · [Exhaustive checker](../tools/erdos142/check_four_torus.py)
