@@ -1,0 +1,62 @@
+# A larger two-dimensional block for the three-term lower bound
+
+28 November 2026. Put $A_* = 1/2-1/\sqrt{24}$. For the fixed three-term problem we obtain
+
+$$
+ r_3(N)\ \gg\ \frac{N}{(\log N)^{3/2}}
+ \exp\!\left[-2\sqrt{\log(1/A_*)\,\log N}\right].
+$$
+
+All logarithms here are natural. Elsholtz, Hunter, Proske and Sauermann obtained $2\sqrt{\log(24/7)}\approx2.220039$ as the constant multiplying $\sqrt{\log N}$. Our bound gives $2\sqrt{\log(1/A_*)}\approx2.207093$. They asked whether a larger two-dimensional block satisfying their midpoint condition could improve the constant. Our block has limiting area $A_*\approx0.295876$, compared with their $7/24\approx0.291667$. It uses one transverse interval in its lower band and two antipodal intervals in its upper band. We use their level-set and torus-projection method, with the transfer given below. The upper bound for $r_3(N)$ remains a separate problem. [Published construction, Propositions 2.1–2.2 and Theorem 1.1](https://arxiv.org/html/2406.12290v1)
+
+## The block
+
+Represent the torus by $[0,1)^2$ with coordinates $(t,a)$. Fix $6/5\le v\le5/4$ and write $l(t)=1/2+v(t-1/3)$. On $0\le t<1/2$ take one open interval in $a$, centered at $3/8$, of width $b(t)=\min(1/2,l(t))$. On $1/2\le t<5/6$ take two open intervals, centered at $1/8$ and $5/8$, each of width $c(t)/2$, where
+
+$$
+ c(t)=\min\{1/2,\ 2v(t-1/3),\ 2v(5/6-t)\}.
+$$
+
+The two sloping bounds on $c$ equal $2l(t)-1$ and $1+v-2l(t)$, respectively. The intervals fit in the ordinary coordinate range. Call the first band low and the second high. For $0<\varepsilon<1/4$, remove the strip $1/2\le t<1/2+\varepsilon$, at a cost of at most $\varepsilon/2$ in area. Call the result $T_\varepsilon$. For each point put $u=a-c_*$, with $c_*$ the center of its own interval.
+
+The low-band area is $1/4-v/18$, by subtracting the triangle before $t=1/3$ from the rectangle of width $1/2$. The high-band area is $1/6-1/(16v)-(1/2-v/3)^2/(4v)$. The descending boundary removes a triangle of height $1/2$ and base $1/(4v)$, and the ascending boundary removes a triangle of height $1/2-v/3$ and base $(1/2-v/3)/(2v)$. These triangles are disjoint in the stated range of slopes. Thus the area before trimming is
+
+$$
+ A(v)=\frac12-\frac{v}{12}-\frac{1}{8v}.
+$$
+
+It is maximized in this family at $v=\sqrt{3/2}$, giving $A_*$. Even the entirely rational choice $v=6/5$ gives area $71/240=7/24+1/240$.
+
+## Midpoints on the torus
+
+Take $x,y,z\in T_\varepsilon$ satisfying $x+z\equiv2y\pmod1$ in both coordinates. We first show $2t_y\le t_x+t_z$. An upward wrap must have $2t_y=t_x+t_z+1$. In particular $y$ is high. Both endpoints cannot be high, since that would give $t_y\ge1$. The affine function satisfies $l(t_x)+l(t_z)-2l(t_y)=-v$.
+
+If both endpoints are low, their centers add to $3/4$ modulo one, while twice the center at $y$ is $1/4$ modulo one. Since $b(t)\le l(t)$ and $c(t)\le1+v-2l(t)$, we have $b(t_x)+b(t_z)+c(t_y)\le1$. Half this sum bounds the total allowed displacements. The intervals are open, so the distance $1/2$ between the center sums cannot be attained.
+
+If $x$ is low and $z$ high, their centers add to $0$ or $1/2$ modulo one, at distance $1/4$ from twice the center at $y$. Now use $b(t_x)\le l(t_x)$, $c(t_z)/2\le l(t_z)-1/2$ and $c(t_y)\le1+v-2l(t_y)$. They give $b(t_x)+c(t_z)/2+c(t_y)\le1/2$. Half this sum bounds the total displacements, and the open intervals again rule out the congruence. Interchanging $x,z$ covers the other ordering.
+
+Next suppose $2t_y=t_x+t_z$ and $|t_x-t_z|<\varepsilon$. The strip ensures the endpoints lie in the same band, as does their midpoint. In the low band the three displacements satisfy $|u|<1/4$. Their midpoint defect is an integer of absolute value less than one, so $u_x+u_z=2u_y$. In the high band, $|u|<1/8$. The displacement defect has absolute value less than $1/2$. It is a multiple of $1/2$ since the possible centers differ by $1/2$. It therefore vanishes. The endpoint centers must then coincide, since different endpoint centers give a half-integer center defect. In both bands $a_x-a_z=u_x-u_z$.
+
+Define $f(t,a)=12\varepsilon^{-2}t^2+2u^2$, a measurable function in $[0,13\varepsilon^{-2}]$. For all the modular midpoints just considered,
+
+$$
+ f(x)+f(z)-2f(y)\ge(t_x-t_z)^2+(a_x-a_z)^2.                      \tag{1}
+$$
+
+In the close, unwrapped case the left side is exactly $6\varepsilon^{-2}(t_x-t_z)^2+(u_x-u_z)^2$. In the remaining cases $t_x^2+t_z^2-2t_y^2\ge\varepsilon^2/2$. This follows from the midpoint identity for $|t_x-t_z|\ge\varepsilon$ in the unwrapped case. For a downward wrap the ordinary midpoint is $t_y+1/2$ and the same difference is at least $1/2$. The first term of $f$ thus contributes at least six, while the transverse term contributes at least $-4(1/4)^2$ and the squared distance is at most two. This proves (1).
+
+## From block area to an integer set
+
+Choose $v=\sqrt{3/2}$ and take $d$ large with $\varepsilon=1/d$. In $T_\varepsilon^d$ the sum of the $d$ heights ranges over an interval of length at most $13d^3$. Divide that interval into buckets of length $\delta^2/4$, for $0<\delta<1$. One bucket gives a measurable $S\subset[0,1)^{2d}$ of measure at least $c\,A_*^d\delta^2/d^3$, with an absolute $c>0$, since $(A_*-1/(2d))^d\gg A_*^d$. For any modular midpoint triple in $S$, summing (1) over the blocks shows that the sum of the squared coordinate differences between its endpoints is at most $\delta^2/2$. In particular every ordinary coordinate difference is strictly smaller than $\delta$.
+
+Set $\delta=N^{-1/(2d)}/4$. For a uniform random $\theta\in(\mathbb R/\mathbb Z)^{2d}$ and each $1\le j\le N$, the probability that every coordinate of $j\theta$ has distance less than $\delta$ to zero is $(2\delta)^{2d}$. The sum over $j$ is $2^{-2d}<1$. Choose a $\theta$ avoiding all these events. For a uniform translation $w$, the mean number of integers $1\le i\le N$ with $i\theta+w\in S$ is $N\mu(S)$. At least one translation attains this mean. Those integers have no nonconstant three-term progression, since the positive difference of its endpoints would be some $j\le N$ for which all coordinates of $j\theta$ are within $\delta$ of zero. Hence
+
+$$
+ r_3(N)\gg N d^{-3}\exp[-d\log(1/A_*)-(\log N)/d].
+$$
+
+Taking $d$ to be a nearest integer to $\sqrt{\log N/\log(1/A_*)}$ proves the stated bound, including the logarithmic prefactor.
+
+## Verification
+
+Lean 4.33.1 verifies (1) for every modular midpoint, using coordinates in units of $1/80$. The affine level in those units has intercept $80(1/2-v/3)$ and slope $v$. With $e=80\varepsilon$ and $K=12/\varepsilon^2$, `midpoint_height` applies to every real slope above. Its audit lists only `propext`, `Classical.choice` and `Quot.sound`. For the rational instance $v=6/5$, a separate checker integrates the five trapezoids exactly and rules out all 108 counterexample systems using Z3's linear-real-arithmetic solver. Run `python3 tools/erdos142/torus_block.py` with the Python `z3-solver` package. The measure argument transferring (1) to the integer bound is a written proof. [Lean proof](../tools/erdos142/TorusBlock.lean) · [Independent checker](../tools/erdos142/torus_block.py)
