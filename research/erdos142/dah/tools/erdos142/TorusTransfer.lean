@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 
@@ -137,5 +137,74 @@ theorem product_shell_projection (d N : ℕ) (T : Set G) (H W : G → ℝ)
   apply finite_projection N B D (product_shell_close d T H W block B D level width inside shell ball) _ room
   intro j hj a b h
   exact funext (fun i => injective j hj (congrFun h i))
+
+/-- An explicit cardinality estimate requiring only a bounded one-coordinate
+height and a difference set. The proof partitions the whole product into
+shells, applies finite projection to each, and sums the resulting bounds. -/
+theorem bounded_block_projection (d N bins : ℕ) (T : Finset G) (H W : G → ℝ)
+    (block : ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x+z=y+y → W (z-x) ≤ H x+H z-2*H y)
+    (height width : ℝ) (pos : 0 < width) (span : d*height < bins*width)
+    (bounded : ∀ x ∈ T, 0 ≤ H x ∧ H x ≤ height)
+    (D : Finset (Fin d → G))
+    (ball : ∀ u : Fin d → G, (∑ i, W (u i)) < 2*width → u ∈ D)
+    (injective : ∀ j ∈ Icc 1 (N-1), Function.Injective (fun v : G => j • v))
+    (room : (N-1)*D.card < Fintype.card G ^ d) :
+    N*T.card^d ≤ bins*(Fintype.card G^d * rothNumberNat N) := by
+  classical
+  let P := Fintype.piFinset (fun _ : Fin d => T)
+  let total := fun x : Fin d → G => ∑ i, H (x i)
+  let idx := fun x => ⌊total x / width⌋₊
+  let B := fun j : ℕ => P.filter (fun x => idx x = j)
+  have lo (x) (hx : x ∈ P) : 0 ≤ total x :=
+    sum_nonneg (fun i _ => (bounded _ (Fintype.mem_piFinset.mp hx i)).1)
+  have hi (x) (hx : x ∈ P) : total x ≤ d*height := by
+    calc
+      _ ≤ ∑ _i : Fin d, height :=
+        sum_le_sum (fun i _ => (bounded _ (Fintype.mem_piFinset.mp hx i)).2)
+      _ = _ := by simp
+  have in_range : (P : Set (Fin d → G)).MapsTo idx (range bins) := by
+    intro x hx
+    apply mem_range.mpr
+    apply (Nat.floor_lt (div_nonneg (lo x hx) pos.le)).mpr
+    exact (div_lt_iff₀ pos).mpr (lt_of_le_of_lt (hi x hx) span)
+  have one (j : ℕ) : N*(B j).card ≤ Fintype.card G ^ d * rothNumberNat N := by
+    apply product_shell_projection d N T H W block (B j) D (j*width) width _ _ ball injective room
+    · intro x hx i
+      exact Fintype.mem_piFinset.mp (mem_filter.mp hx).1 i
+    · intro x hx
+      obtain ⟨hp,he⟩ := mem_filter.mp hx
+      have h := (Nat.floor_eq_iff (div_nonneg (lo x hp) pos.le)).mp he
+      exact ⟨(le_div_iff₀ pos).mp h.1, by
+        change total x < j*width+width
+        simpa only [add_mul, one_mul] using (div_lt_iff₀ pos).mp h.2⟩
+  have count : T.card^d = ∑ j ∈ range bins, (B j).card := by
+    calc
+      _ = P.card := (Fintype.card_piFinset_const T d).symm
+      _ = _ := card_eq_sum_card_fiberwise in_range
+  calc
+    _ = ∑ j ∈ range bins, N*(B j).card := by rw [count, mul_sum]
+    _ ≤ ∑ _j ∈ range bins, Fintype.card G ^ d * rothNumberNat N :=
+      sum_le_sum (fun j _ => one j)
+    _ = _ := by simp
+
+/-- A finite, explicit bound with no product shell or ball in the hypotheses.
+Both the midpoint test and the small-difference test take place in the
+single-coordinate group. -/
+theorem rectangular_block_projection (d N bins : ℕ) (T E : Finset G) (H W : G → ℝ)
+    (block : ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x+z=y+y → W (z-x) ≤ H x+H z-2*H y)
+    (height width : ℝ) (pos : 0 < width) (span : d*height < bins*width)
+    (bounded : ∀ x ∈ T, 0 ≤ H x ∧ H x ≤ height)
+    (nonnegative : ∀ x, 0 ≤ W x) (small : ∀ x, W x < 2*width → x ∈ E)
+    (injective : ∀ j ∈ Icc 1 (N-1), Function.Injective (fun v : G => j • v))
+    (room : (N-1)*E.card^d < Fintype.card G ^ d) :
+    N*T.card^d ≤ bins*(Fintype.card G^d * rothNumberNat N) := by
+  let D := Fintype.piFinset (fun _ : Fin d => E)
+  have cardD : D.card = E.card^d := Fintype.card_piFinset_const E d
+  apply bounded_block_projection d N bins T H W block height width pos span bounded D _ injective
+    (by rwa [cardD])
+  intro u hu
+  apply Fintype.mem_piFinset.mpr
+  intro i
+  exact small _ (lt_of_le_of_lt (single_le_sum (fun j _ => nonnegative (u j)) (mem_univ i)) hu)
 
 end Erdos142Transfer

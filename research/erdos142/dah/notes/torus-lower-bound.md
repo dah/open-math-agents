@@ -81,6 +81,30 @@ With $\delta=\sqrt d\,N^{-1/(2d)}/8$, the correction is at most $\delta$ for all
 
 The same three-term-free sets give arbitrarily large equality examples for a sharp refinement of the team's finite extraction inequality. [Proof and examples](finite-progression-extraction.md)
 
+## An improvement checked end to end in Lean
+
+Set $a=\log(400/117)$. For every integer $N\ge2$ the kernel checks the explicit bound
+
+$$
+ r_3(N)\ge
+ \frac{N\exp[-2\sqrt{a\log N}-a]}
+ {2800001\,(1+\sqrt{(\log N)/a})}.
+$$
+
+Its exponent constant $2\sqrt{a}=2.2174675757\ldots$ is strictly less than $2\sqrt{\log(24/7)}=2.2200393522\ldots$. This proof rounds the geometry inwards to a mesh so that the entire argument, including the count, the projection and the logarithmic optimization, can be checked by the kernel. The bound at the top uses more of the polygon and has the smaller coefficient $2.2070934028\ldots$. [Analytic statement and strict comparison](../tools/erdos142/TorusAsymptotic.lean)
+
+For the finite certificate use slope $6/5$, take the strip parameter $1/600$, and partition each axis into 600 equal intervals. On a time row $i<300$, take the $2r$ cells around transverse index 225, where $r=\min(150,\lfloor(600+12i)/20\rfloor)$. On rows $302\le i<500$, take $2r$ cells around each of indices 75 and 375, with $r$ the minimum of $75$, $\lfloor(12i-2400)/20\rfloor$ and $\lfloor(6000-12(i+1))/20\rfloor$. The interior of each selected cell belongs to the block. There are exactly 105,320 cells, giving area $2633/9000>117/400>7/24$. The verified count uses integer arithmetic in the kernel. [Grid geometry](../tools/erdos142/TorusGrid.lean) · [Count and inclusion of all selected cells](../tools/erdos142/TorusPacking.lean)
+
+If $p=600L+1$ is prime, each open cell contains $L^2$ distinct points of the $p$-grid. Indeed, coordinate cell $i$ contains the grid indices $iL+1$ through $(i+1)L$. For $L\ge20$, the selected grid has density at least $117/400$. Bucket the sum of the $d$ heights across its entire range. A small difference in a bucket has each of its $2d$ scalar coordinates in a prescribed set of at most $2q+1$ residues. The projection theorem applied to every bucket and summed gives the finite bound. Taking a sufficiently large prime congruent to one modulo 600 and $q=\lfloor p/(4m)\rfloor$ yields, for all positive integers $m,N$ and all $d\ge0$ with $N\le m^{2d}$,
+
+$$
+ N\,117^d \le (700000dm^2+1)\,400^d\,r_3(N).
+$$
+
+Taking $d=\lceil\sqrt{\log N/a}\rceil$ and $m=\lceil\exp((\log N)/(2d))\rceil$ yields the displayed analytic inequality. [Finite product and projection](../tools/erdos142/TorusTransfer.lean) · [Eliminating the grid parameters](../tools/erdos142/TorusIntegerBound.lean)
+
+From this repository, run `python3 tools/erdos142/check_torus_lean.py` after the ordinary Left to Solve setup. In a different checkout, pass `--project /path/to/formal-conjectures` for the pinned Lean 4.33.1 project. The script builds all six proof modules in a temporary directory and audits the axioms of the geometric, integer and analytic conclusions. [Replay script](../tools/erdos142/check_torus_lean.py)
+
 ## Verification
 
 Lean 4.33.1 verifies (1) for both heights, using coordinates in units of $1/80$. The affine level has intercept $80(1/2-v/3)$ and slope $v$. Set $e=80\varepsilon$. The declaration `midpoint_height` uses $K=12/\varepsilon^2$, and `linear_gap_height` uses $K=640/\varepsilon$. Lean also checks the trapezoid-area algebra and the optimizing slope. The audits list only `propext`, `Classical.choice` and `Quot.sound`. For $v=6/5$, a separate checker integrates the five trapezoids exactly and rules out all 108 counterexample systems using Z3's linear-real-arithmetic solver. It also checks the second height using integer arithmetic on 287,656 modular midpoint triples across all 14 odd prime grids through 47. Run `python3 tools/erdos142/torus_block.py --max-prime 47` with the Python `z3-solver` package. The measure, concentration and volume arguments giving the displayed asymptotic lower bound are written proofs. [Lean geometry](../tools/erdos142/TorusBlock.lean) · [Independent checker](../tools/erdos142/torus_block.py)

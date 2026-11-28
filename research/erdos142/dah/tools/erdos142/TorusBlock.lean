@@ -241,6 +241,21 @@ private theorem bend_cross {e a b c : ℝ} (he : 0 < e) (lo : a < 40)
 
 noncomputable def linearGapHeight (K e : ℝ) (p : Point) := 2*p.t^2+2*p.u^2+K*bend e p.t
 
+theorem linear_height_range {p : Point} {e K : ℝ} (he : 0 ≤ e) (hK : 0 ≤ K)
+    (hp : Separated s e p) : 0 ≤ linearGapHeight K e p ∧
+    linearGapHeight K e p ≤ 10600+140*K := by
+  have time := time_range (inside hp)
+  have disp := (bounds (inside hp)).2.2
+  have hinge : max 0 (p.t-(40+e/2)) ≤ 70 :=
+    max_le (by norm_num) (by linarith)
+  have h0 : 0 ≤ bend e p.t := add_nonneg time.1 (le_max_left ..)
+  have h1 : bend e p.t ≤ 140 := by unfold bend; linarith
+  unfold linearGapHeight
+  constructor
+  · linarith [sq_nonneg p.t,sq_nonneg p.u,mul_nonneg hK h0]
+  · nlinarith [mul_nonneg (show 0 ≤ 70-p.t by linarith) (show 0 ≤ 70+p.t by linarith),
+      mul_le_mul_of_nonneg_left h1 hK]
+
 /-- A convex piecewise-linear penalty gives height range O(1/ε).
 Choose e=80ε and K=640/ε, then divide scaled heights by 80². -/
 theorem linear_gap_height {x y z : Point} {e K : ℝ} (he : 0 < e) (emax : e ≤ 20)
