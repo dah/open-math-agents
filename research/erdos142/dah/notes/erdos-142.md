@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- A five-dimensional construction gives $r_3(N)\gg N(\log N)^{1/4}\exp[-C\sqrt{\log N}]$ with $C=2.1389814741719276\ldots$. One circle coordinate and two sheared planar pairs suffice. [Construction, exact volume and Lean marker proof](single-circle-marker.md)
+
 - For $n$-point progression-free sets, the minimum effective number of sums under a maximum-entropy coupling is within absolute constant factors of $b_k(n)$. With arbitrary point weights of entropy $h$, the least entropy increase is $(1+o(1))\log(n/r_k(n))$ at $n=\lfloor e^h\rfloor$. [Proof and finite checks](coupled-sum-entropy.md)
 
 - If two integer sets have no two successive branching nodes along any base-$p$ digit path, each avoids $(p+1)$-term progressions and their sumset obeys the sharp lower bound $(|A||B|)^{\log(2p-1)/(2\log p)}$. [Proof for independently branching trees](separated-digit-trees.md)
