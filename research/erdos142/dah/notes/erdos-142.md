@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For the four-term height inequality, the maximum measure over all measurable circle sets is $1/2$ at every odd multiplier and $5/9$ at every even multiplier coprime to three. Exceeding $13/23$ requires a multiplier divisible by 138. [Proof and finite certificates](four-circle-obstructions.md)
+
 - For fixed $k$, the coefficient in the Rankin lower bound can be taken at most $k^{29/80}(\log(2k))^{O(1)}$ as $k$ grows. A prime-power argument reduces the remaining coefficient choices to polynomials over one prime field. [Proof and checks](prime-polynomial-lifts.md)
 
 - Every positive interval length satisfies $r_k(N)\ge\lfloor N^{195/292}\rfloor$ for $k\ge3$. A new 345-point set combines with Jack Larmer’s cyclic digits and Connor Anderson’s interval constructions. [Proof and independently replayable certificate](uniform-crops.md)

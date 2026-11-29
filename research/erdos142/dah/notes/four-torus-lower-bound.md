@@ -33,6 +33,8 @@ $$
 $$
 Take $n$ to be a nearest integer to $\sqrt{2\log N/\log(9/5)}$. Then $\delta\to0$, rounding changes the exponent by $O(1/n)$, and $\sqrt n\asymp(\log N)^{1/4}$.
 
+The same $5/9$ bound holds for every measurable circle set when $3\nmid q$. For odd $q$ the optimal measure is $1/2$. [Nine-point obstruction and prime-grid test](four-circle-obstructions.md)
+
 ## Optimality among all unions of two arcs
 
 The measure $5/9$ is best possible among **all** unions of two disjoint open arcs for the four-point height inequality used here. The centers may be anywhere. More precisely, let $T$ be such a union and suppose a bounded measurable $F:T\to\mathbb R$ satisfies
