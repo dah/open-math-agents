@@ -113,20 +113,33 @@ Lean 4.33.1 verifies (1) for both heights, using coordinates in units of $1/80$.
 
 A finite analog of the projection step is also kernel-checked. In a finite abelian group $G$, suppose $B$ is a shell whose modular midpoint triples have endpoint difference in a set $D$. If multiplication by $j$ is injective for each $1\le j<N$ and $(N-1)|D|<|G|$, the theorem proves $N|B|\le |G|r_3(N)$ for the ordinary integer Roth number. This applies in particular to a vector space over a prime field of characteristic greater than $N$. [Finite projection theorem](../tools/erdos142/TorusTransfer.lean)
 
-## How much can variable band widths improve the area?
+## How much can two consecutive bands improve the area?
 
-Take one open transverse arc for $0<t<1/2$ and two disjoint open transverse arcs with antipodal centers for $1/2<t<5/6$. Their centers may move measurably with $t$, and the two high widths may differ. Assume all the arcs have positive width almost everywhere in their time bands, the total width is at most $1/2$, and the untrimmed block excludes upward time wraps $2t_y=t_x+t_z+1$ for torus midpoints. Then its area is at most
+On the first time band take one open transverse arc. On the immediately following band take two disjoint open transverse arcs with antipodal centers. The times where the bands start, switch, and end may all vary within a single period. The transverse centers may move measurably, and the two high arc widths may differ. Assume every arc has positive width almost everywhere on its band, each fiber has total width at most $1/2$, and the block excludes every upward time wrap $2t_y=t_x+t_z+1$ for a torus midpoint. Its area satisfies
 
 $$
-\frac{4734020618563}{16000000000000}=0.2958762886601875.
+\mu(T)\le\frac{11835051546413}{40000000000000}=0.295876288660325.
 $$
 
-The construction above reaches $1/2-1/\sqrt{24}$ in the limit. Thus moving the centers and changing the widths under these assumptions can improve the area by less than $0.00000044$. The width cap follows already if the block admits a strictly midpoint-convex height as in (1). On a fixed time fiber, more than $(p+1)/2$ points of a translated odd prime grid would put a distinct symmetric pair around every occupied point. A point of maximal height rules this out. Averaging the grid translation and taking $p$ to infinity bounds the fiber measure by $1/2$.
+The construction above attains $1/2-1/\sqrt{24}$ in the limit. The gap is less than $0.00000044$. The width cap is automatic for a height satisfying (1). On a fixed time fiber, more than $(p+1)/2$ points of a translated odd prime grid would put a nonconstant symmetric pair around every occupied point. A point of maximal height precludes this. Averaging the translation and taking arbitrarily large primes gives the cap.
 
-To prove the upper bound, divide the time coordinate into cells of length $1/240$. Write $a_i$ for the mean total width on cell $i$, with $0\le i<120$ low and $120\le i<200$ high. The area is $\sum_i a_i/240$. For indices $i\le j$ with $i$ low and $k=(240+i+j)/2$ a high integer index, couple the three times as $t_x=(i+u)/240$, $t_z=(j+u)/240$, $t_y=(k+u)/240$, where $0<u<1$. These times satisfy the upward wrap identically.
+**Geometric inequalities.** Translate the occupied time interval to start at zero, without moving any occupied time across the cut. For an even integer $n$, sample time $t_i=(i+u)/n$ with common offset $0<u<1$. For almost every $u$, the occupied sample consists of $s$ single-arc fibers and then $h$ double-arc fibers, all with positive widths. Write $a_i$ for the total width and $p_i=1$ or 2 for the number of arcs. When $i\le j$ and $m=(n+i+j)/2$ is an occupied integer index, these three times satisfy the upward wrap exactly.
 
-For two low endpoints of widths $b_x,b_z$, the distance from their center sum to the doubled high center is at most $1/2$. Doubling either antipodal midpoint center gives the same point. For each of the two midpoint arc widths $w_{m,y}$, the lack of a wrapped midpoint requires $b_x+b_z+2w_{m,y}\le1$. Averaging over the midpoint labels and integrating in $u$ gives $2a_i+2a_j+2a_k\le2$.
+Fix endpoint arc labels and a midpoint arc label. Write $\delta$ for the circle distance between the endpoint center sum and the doubled midpoint center. The endpoint widths plus twice the midpoint arc width must be at most $2\delta$, since the open arcs otherwise permit the wrapped midpoint. Doubling either of two antipodal centers gives the same point. If the two endpoint fibers are single, $\delta\le1/2$. If either endpoint is double, its two equally weighted labels give antipodal center sums, whose distances to any one target add to $1/2$. Averaging over all arc labels gives
 
-For a low endpoint and a high endpoint, the high endpoint label gives two antipodal center sums. Their distances to the doubled midpoint center add to $1/2$. The two inequalities for a particular midpoint label $m$ are $b_x+w_{e,z}+2w_{m,y}\le2\delta_e$ for the endpoint labels $e=1,2$. Adding these and then averaging over the two midpoint labels gives $2b_x+(w_{1,z}+w_{2,z})+2(w_{1,y}+w_{2,y})\le1$. Integration gives $2a_i+a_j+2a_k\le1$. Positivity almost everywhere ensures these implications hold on a common full-measure set of $u$.
+$$
+\frac{2a_i}{p_i}+\frac{2a_j}{p_j}+\frac{4a_m}{p_m}
+\;\le\;
+\begin{cases}
+2,&p_i=p_j=1,\\
+1,&\text{otherwise}.
+\end{cases}
+$$
 
-A nonnegative combination of 122 of these inequalities proves the stated bound. Divide each saved integer weight by $10^{12}$. Where the resulting coefficient of $a_i$ is below one, use $a_i\le1/2$ to supply the difference. Nonnegativity of the widths handles coefficients above one. Summing the rational costs and dividing by 240 gives the displayed fraction. The candidate dual weights came from a linear program rounded upward. The certificate and its replay use exact integer arithmetic. Run `python3 tools/erdos142/check_band_profile_dual.py` from the repository root. [Dual coefficients](../tools/erdos142/band-profile-dual.json) · [Exact checker](../tools/erdos142/check_band_profile_dual.py)
+**Exact certificate.** Each saved nonnegative linear combination uses the displayed inequalities. Where the coefficient of $a_i$ in the combination is below one, use $a_i\le1/2$ to supply the difference. Nonnegativity handles coefficients above one. Dividing the total cost by $n$ bounds the sampled sum $\sum a_i/n$.
+
+There are two additional elementary ways to reuse a bound. Deleting the first single sample or the last double sample costs at most $1/(2n)$ in the normalized sum. After the first deletion, decrementing all three indices by one preserves $2m=n+i+j$. Also, the 240-point sample splits into five disjoint 48-point samples by residue class modulo five. For indices in the same class $r$, substituting $i=5i'+r$, $j=5j'+r$, and $m=5m'+r$ gives $2m'=48+i'+j'$. Averaging five valid coarse bounds gives a fine bound.
+
+The exact checker combines 275 dual certificates on the coarse grid with 199 on the fine grid. All 29161 choices of $(s,h)$ with $s+h\le240$ obey the displayed bound. Integrating in $u$ turns the normalized sample sum into area, including when neither band boundary lies on a grid line. Linear programming produced the weights; their verification uses rational arithmetic. Run `python3 tools/erdos142/check_moving_band_duals.py`. [Integer coefficients in compressed JSON](../tools/erdos142/moving-band-duals.json.xz) · [Exact replay](../tools/erdos142/check_moving_band_duals.py)
+
+For the particular supports $[0,1/2)$ and $[1/2,5/6)$ there is also a shorter, human-readable certificate using 122 inequalities on a single grid. Its upper bound is $4734020618563/16000000000000$. Run `python3 tools/erdos142/check_band_profile_dual.py`. [122 coefficients](../tools/erdos142/band-profile-dual.json) · [Short checker](../tools/erdos142/check_band_profile_dual.py)
