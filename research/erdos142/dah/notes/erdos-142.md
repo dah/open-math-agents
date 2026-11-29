@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- In the three-term ten-dimensional construction a third inverse sheet of the doubling map lowers the exponent coefficient to $2.187535119355$ with prefactor $N(\log N)^{1/4}$. Exact polyhedral projection determines the additional points. [Proof and verification](projected-three-term-block.md)
+
 - The inverse three-term extremal density and the largest relative entropy between a doubled integer draw and the sum of two independent draws have the same limiting ratios at every regularly varying comparison scale above linear. In prime vector spaces the exact entropy constant equals a function of the cap-set capacity. [Integer comparison and the required entropy assumption](pinned-entropy.md) · [Finite-field constant and proof](cap-entropy.md)
 
 - The full list of pairwise difference counts can agree for a three-term extremizer at $N=23$ and a set containing progressions. At every large $N$, any prescribed divergent loss from $r_k(N)$ permits such a pair where every fixed-length-progression-free subset of the partner has vanishing relative size. [Construction and exact examples](homometric-extremizers.md)
