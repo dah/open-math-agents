@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For any arbitrarily slowly growing $w(N)$, a $k$-free set of size at least $r_k(N)/w(N)$ can cover almost every possible integer sum while its differences occupy $o(N)$ values. Another such set covers almost every possible difference while its sums occupy $o(N)$ values. [Construction and verification](near-extremal-sums-and-differences.md)
+
 - Under the sole constraint $|A+A|\le K|A|$, the least proportion of ordered $k$-term progressions is bounded on both sides by the inverse interval-density function at constant shifts of $\log K$. Every Rényi sum entropy of order below one also controls the mean logarithmic midpoint deficit. At Shannon order this control fails even for uniform sets approaching the minimum entropy increase. [Progression counts](sumset-supersaturation.md) · [Entropy bounds and counterexample](renyi-sum-entropy.md)
 
 - The minimum number of distinct sums of an $n$-point $k$-progression-free integer set is between $b_k(n)/12$ and $2b_k(n)-1$, where $b_k(n)$ is the shortest interval supporting $n$ such points. Every such set also has $|A+A|\ge n^2/(8r_k(n))$. Lean verifies both lower bounds for the ordinary interval extremal number. [Sumset projection, proof and finite checks](sumsets-and-intervals.md)
