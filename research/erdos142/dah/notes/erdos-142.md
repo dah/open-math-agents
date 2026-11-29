@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For any $w(N)\to\infty$, there are three-term-free sets $A\subset[0,N)$ of size at least $r_3(N)/w(N)$ for which the largest three-term-free subset of $2A\cup(2A+h)$ has size $(1+o(1))|A|$ for every odd $h=o(\min(w(N),N^{1/3}))$. Even selecting different subsets in the two copies gives vanishing relative gain on these examples. [Proof using finite-field norm spheres and integer lifts](paired-lane-obstruction.md)
+
 - At every positive integer $n$, the unrestricted three-term extremal function satisfies $r_3(2n)\ge(1928/1651)r_3(n)$. Real interval packings and random translation also improve the all-length factors for several longer progressions. [Proof, Lean theorem and rational certificates](interpolated-doubling.md)
 
 - When $k=p^t+1$ and only differences prime to $p$ are forbidden, the extremal density tends to $1-1/p^t$. For odd prime powers and for three terms the result gives the exact cardinality at every interval length. It determines the best asymptotic density of the sets used to remove such steps in the dilation construction. [Formulas, proof and finite checks](prime-unit-steps.md)
