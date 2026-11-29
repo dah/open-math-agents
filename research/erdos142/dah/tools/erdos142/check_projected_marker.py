@@ -139,8 +139,8 @@ def sheets():
     return result
 
 
-def slice_width(polygons):
-    """Sum the widths in d at fixed h; |dd/dq| equals V."""
+def slice_width(polygons, jacobian=V):
+    """Sum the widths at fixed h and apply the transverse Jacobian."""
     pieces = []
     for poly in polygons:
         knots = sorted({x for x, _ in poly})
@@ -152,7 +152,7 @@ def slice_width(polygons):
                     slope = (w-y)/(u-x)
                     crossings.append(Line(slope, y-slope*x))
             lower, upper = sorted(crossings, key=lambda f: f(mid))
-            width = Line(V*(upper.slope-lower.slope), V*(upper.intercept-lower.intercept))
+            width = Line(jacobian*(upper.slope-lower.slope), jacobian*(upper.intercept-lower.intercept))
             pieces.append(Segment(left, right, width))
     return merge(pieces)
 

@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Using sheared fibers in all five pairs and reprojecting the primary inverse sheets gives $C=2.158540703984\ldots$ in the three-term lower bound. [Construction, exact projection and volume verification](projecting-the-sheared-primary.md)
+
 - A linear shear of the transverse fibers gives a three-term lower-bound coefficient of $2.164940842322$. Its two-dimensional family has areas approaching $(17-6\sqrt2)/28$. [Construction, proof and exact checks](sheared-transverse-fibers.md)
 
 - Allowing a positive carry in the lifted transverse coordinate improves the three-term exponent coefficient to $2.170110106320$. The planar fibers have area arbitrarily close to $29/96$. [Proof, exact volume and midpoint checks](one-sided-transverse-carries.md)
