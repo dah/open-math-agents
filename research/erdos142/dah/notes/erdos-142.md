@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- In the Rankin lower bound, the coefficient of $(\log N)^{1/\lceil\log_2 k\rceil}$ can be taken at most $k^{9/20+o(1)}$ as $k$ grows. O’Bryant’s coefficient is $k^{1/2+o(1)}$ in the same normalization. This improves the dependence on the fixed progression length through many stages of the construction. [Polynomial lifts and integer bound](polynomial-circle-lifts.md)
+
 - Every $n$-point integer set contains a three-term-free subset of size at least $(31/128)r_3(n)$. For long progressions the guaranteed fraction of $r_k(n)$ is $1-O(k^{-1/2})$, uniformly over every host size $n$. [Proof and comparison with the interval](arbitrary-sets.md)
 
 - For every fixed $k\ge3$, the logarithm base two of the number of progression-free sets is $(1+o(1))r_k(N)$ throughout a set of dyadic shells of density one. This includes the infinite-sequence counting question for three and four terms. [Proof and quantitative mean error](counting-on-most-scales.md)

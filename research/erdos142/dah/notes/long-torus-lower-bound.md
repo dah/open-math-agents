@@ -19,6 +19,8 @@ O'Bryant's Theorem 1 at degree one gives $C_n(1/2)$. Our change is to the first 
 
 The $2/3$ construction also works for every $k\ge9$. For sufficiently large fixed $k$, a separate construction below gives measures tending to one as $k$ increases.
 
+Lifting polynomials of higher degree at the inner stages also improves the dependence on $k$. The coefficient then satisfies $C_k\le k^{9/20+o(1)}$ as $k\to\infty$. [Construction on two circle grids](polynomial-circle-lifts.md)
+
 ## Five points in the two arcs
 
 Take the open arcs of radii $1/6,1/9$ about $0,1/2$ as in the four-term construction. Write $u(t)$ for signed displacement from the center of the arc containing $t$. For four points the arc labels either repeat with period two and the displacements form a real arithmetic progression, or the labels read $1001$ with $1$ denoting the shorter arc. For five points, an exceptional first window forces the second and fourth points to have different labels. An ordinary second window requires those labels to coincide, and an exceptional second window would start with $1$ where the first window has $0$. Reversing the order rules out an exceptional last window. Therefore both windows lift. Sliding consecutive windows of length five shows that the displacements in any length-$k$ progression form one real arithmetic progression. Its step $v$ satisfies $2v\equiv 2h\pmod1$ for the original modular step $h$. [Four-point classification](four-torus-lower-bound.md) · [Lean proof of the five-point lift](../tools/erdos142/FourTorus.lean)
