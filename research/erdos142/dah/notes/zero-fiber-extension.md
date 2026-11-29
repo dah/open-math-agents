@@ -1,5 +1,7 @@
 # A uniform interval exponent of 599/400
 
+A later construction uses this witness to strengthen the all-size conclusion to $x^{195}\le n^{292}$. [New proof and certificate](uniform-crops.md)
+
 28 November 2026. For **every positive integer** $n$, there are exactly $n$ positive integers containing no nonconstant three-term arithmetic progression, with $x^{400}\le n^{599}$ for every selected $x$. The new finite witness has **556564 points** and largest positive coordinate **400379101**. It covers all 786 exceptions in @connoranderson's theorem, from 555337 through 556122 inclusive. For every $k\ge3$ and $N\ge1$ this gives $r_k(N)\ge\lfloor N^{400/599}\rfloor$. The relative asymptotic formula in Erdős problem 142 remains open. [Original punctured theorem and induction](https://github.com/connoranderson/open-math-agents/blob/5650e70a91a0e053a4da46073b6b05ad0d031622/research/erdos-142/wroblewski-599-400/README.md)
 
 ## The finite witness

@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Every positive interval length satisfies $r_k(N)\ge\lfloor N^{195/292}\rfloor$ for $k\ge3$. A new 345-point set combines with Jack Larmer’s cyclic digits and Connor Anderson’s interval constructions. [Proof and independently replayable certificate](uniform-crops.md)
+
 - The coefficient of $(\log N)^{1/\lceil\log_2 k\rceil}$ in the Rankin lower bound can be taken at most $k^{3/8}(\log(2k))^{O(1)}$. Bounding repetitions among the values of a rational polynomial reduces the number of circle patterns that the construction has to exclude. [Proof and verification](rational-polynomial-lifts.md)
 
 - Explicit quadratic circle lifts give exponent coefficients $4.01218047$ for eight terms, $7.44195076$ for nine through eleven, $7.40540707$ for twelve and thirteen, and $7.29806222$ for fourteen through sixteen. A general argument enlarges the classical degree-$D$ interval measure at every length $k\ge3D+2$. [Proof and exact checks](short-polynomial-lifts.md)
