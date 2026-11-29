@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For every progression length $k\ge3$, abelian sets with arbitrary 2- and 3-primary torsion and cyclic torsion at each larger prime obey $|A|/s\ll(r_k(s)/s)^\theta$ at their own sumset size, with absolute constants. For general groups a corresponding logarithmic rank bound is equivalent to a prime-uniform exponential bound over elementary vector spaces. [Theorems and verification](long-progressions-in-abelian-groups.md)
+
 - For every fixed order $h$, a polynomial fraction in $1/K$ of any three-term-free abelian set of doubling $K$ is Freiman $h$-isomorphic to a set in an interval of length $5K^{2h}|A|$. Polynomially many translates of a single integer-modeled difference set cover all of $A$. [Proof, Lean relation lemma and finite verification](rectifying-abelian-caps.md)
 
 - In every abelian group, a finite three-term-free set with $n$ points and $s$ sums satisfies $n/s\ll(r_3(s)/s)^\theta$ for an absolute $\theta>0$. A homomorphism to a group with $O(\log(2s/n))$ generators retains half the points. This uses the sumset size even when the ambient group is infinite. [Proof and finite checks](abelian-cap-compression.md)
