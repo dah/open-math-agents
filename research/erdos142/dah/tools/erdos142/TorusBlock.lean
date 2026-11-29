@@ -39,7 +39,7 @@ def Block (s : Shape) (p : Point) : Prop := Low s p ∨ High s p
 
 variable {s : Shape}
 
-private theorem time_range {p : Point} (hp : Block s p) : 0 ≤ p.t ∧ p.t ≤ 70 := by
+theorem time_range {p : Point} (hp : Block s p) : 0 ≤ p.t ∧ p.t ≤ 70 := by
   rcases hp with h | h
   · exact ⟨h.start, by linarith [h.stop]⟩
   · exact ⟨by linarith [h.start], h.stop⟩
@@ -128,7 +128,7 @@ def Separated (s : Shape) (e : ℝ) (p : Point) : Prop := Low s p ∨ (High s p 
 private theorem inside {e : ℝ} {p : Point} (h : Separated s e p) : Block s p :=
   h.imp id And.left
 
-private theorem bounds {p : Point} (hp : Block s p) :
+theorem bounds {p : Point} (hp : Block s p) :
     0 ≤ ordinate p ∧ ordinate p ≤ 80 ∧ p.u^2 ≤ 400 := by
   have aux {v : ℝ} (h : |v| ≤ 20) : v^2 ≤ 400 := by
     obtain ⟨l,r⟩ := abs_le.mp h

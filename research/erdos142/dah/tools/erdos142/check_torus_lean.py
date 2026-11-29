@@ -9,12 +9,14 @@ from tempfile import TemporaryDirectory
 
 
 MODULES = (
-    "TorusBlock", "TorusTransfer", "TorusGrid", "TorusPacking", "TorusIntegerBound",
+    "TorusBlock", "TorusWeighted", "TorusTransfer", "TorusGrid", "TorusPacking", "TorusIntegerBound",
     "TorusAsymptotic", "FourTorus", "IntervalLifts",
 )
 THEOREMS = (
     "Erdos142Torus.linear_gap_height",
     "Erdos142Torus.area_optimized",
+    "Erdos142Torus.weighted_height_range",
+    "Erdos142Torus.weighted_midpoint",
     "Erdos142Grid.torus_grid_lower",
     "Erdos142Packing.certified_roth_lower",
     "Erdos142Integer.roth_lower",
@@ -52,7 +54,7 @@ def main():
             command = [lean, "-DwarningAsError=true", "-R", str(source), "-o",
                        str(Path(output) / f"{module}.olean"), str(source / f"{module}.lean")]
             run(command, cwd=project, env=env, check=True)
-        statements = ["import TorusAsymptotic", "import FourTorus", "import IntervalLifts",
+        statements = ["import TorusAsymptotic", "import TorusWeighted", "import FourTorus", "import IntervalLifts",
                       *(f"#print axioms {name}" for name in THEOREMS)]
         audit = check_output([lean, "-DwarningAsError=true", "--stdin"], cwd=project, env=env,
                              input="\n".join(statements) + "\n", text=True)
