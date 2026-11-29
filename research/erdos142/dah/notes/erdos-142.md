@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For four-term progressions, every measurable nondegenerate real linear lift has circle measure at most $1/2$, attained by a half-circle. At density $s$, a specified internal point has a sharp guaranteed step measure $\max(0,s-1/2,3s-2)$. [Proof, sharpness and Lean verification](pinned-four.md)
+
 - With two linear circle charts the exact maximum measures at five, six, seven and eight terms are $7/12,3/5,9/14,31/48$. Six charts and a transfer that preserves the alternating term give $C_{16}=6.5675852121$ in the fixed-length Rankin lower bound. [Sharp chart bounds and coefficients at each length](asymmetric-linear-charts.md) · [Two-stage proof and Lean identity](parity-stage-transfer.md)
 
 - A single interval of measure $Q/(Q+1)$ admits a nonnegative square-height contrast exactly from length $1+2\sum_{q\le Q}\varphi(q)$ onward. A bounded-coefficient construction gives a finite lower estimate uniform in $k$ and in host size. [Proof and integer checks](farey-step-shell.md)

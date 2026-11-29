@@ -18,6 +18,8 @@ For $b=2$ the largest possible normalized measures are as follows. The upper bou
 | 8 | $31/48$ | 24 | 4, 0 | 8, 5 |
 | $k\ge9$ | $2/3$ | 6 | 1, 0 | 2, 1 |
 
+A pinned four-term count also proves that $1/2$ is sharp for arbitrary measurable linear lifts at four terms, for every multiplier. [Universal four-term obstruction](pinned-four.md)
+
 At three terms $1/2$ also bounds the measure for arbitrary measurable domains and coordinates with a fixed nonzero multiplier $q$ of the original step. Take an odd prime $p$ not dividing $q$. Any subset of a translate of the $p$-grid with more than $(p+1)/2$ points makes each point the midpoint of two distinct points in the subset, by reflection. At the point where $u$ is largest the lifted arithmetic progression through that midpoint must have zero common difference. The nonzero grid step multiplied by $q$ cannot be zero. Average over translates and let $p$ tend to infinity. At $b=2$ and $k\ge9$ the upper bound $2/3$ follows from the order-three orbit. Measure greater than $2/3$ contains all three points of such an orbit. Overlapping windows force its lifted step to be constant around the orbit and hence zero, contradicting the multiplier $2$. [General finite-grid obstructions](midpoint-block-obstruction.md)
 
 ## Certifying the witnesses
