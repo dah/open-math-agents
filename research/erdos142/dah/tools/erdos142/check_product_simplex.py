@@ -1,4 +1,4 @@
-"""Check the weighted simplex volumes and the ten-dimensional comparison exactly."""
+"""Check the weighted simplex volumes and the six- and ten-dimensional comparisons exactly."""
 
 from fractions import Fraction as Q
 from math import comb, factorial, isqrt, log, sqrt
@@ -67,6 +67,20 @@ def main():
     print(f"effective two-dimensional area is between {lower} and {upper}")
     print(f"exponent coefficient is between {2*sqrt(-log(float(upper))):.12f} "
           f"and {2*sqrt(-log(float(lower))):.12f}")
+
+
+    assert truncated_simplex(3, Q(2)) == evaluate(convolution_pieces(3), Q(2)) == Q(43, 720)
+    assert truncated_simplex(3, Q(1)) == evaluate(convolution_pieces(3), Q(1)) == Q(1, 720)
+    v_low, v_high = Q(radical, 2*denominator), Q(radical + 1, 2*denominator)
+    eta = Q(1, 10**8)
+    added = 11*length**6/2880 - length**5*eta/16
+    six_low = area_low**3 + v_low**3*added
+    six_high = area_high**3 + v_high**3*added
+    sl, sh = Q(29591249980, 10**11), Q(29591249983, 10**11)
+    assert upper < sl and sl**3 < six_low < six_high < sh**3
+    print(f"six-dimensional effective area is between {sl} and {sh}")
+    print(f"six-dimensional coefficient is between {2*sqrt(-log(float(sh))):.12f} "
+          f"and {2*sqrt(-log(float(sl))):.12f}")
 
 
 if __name__ == "__main__":

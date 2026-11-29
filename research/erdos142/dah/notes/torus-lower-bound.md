@@ -9,7 +9,7 @@ $$
 
 All logarithms here are natural. Elsholtz, Hunter, Proske and Sauermann obtained $2\sqrt{\log(24/7)}\approx2.220039$ as the constant multiplying $\sqrt{\log N}$. Our bound gives $2\sqrt{\log(1/A_*)}\approx2.207093$. They asked whether a larger two-dimensional block satisfying their midpoint condition could improve the constant. Our block has limiting area $A_*\approx0.295876$, compared with their $7/24\approx0.291667$. It uses one transverse interval in its lower band and two antipodal intervals in its upper band. We use their level-set and torus-projection method, with the transfer given below. The upper bound for $r_3(N)$ remains a separate problem. [Published construction, Propositions 2.1–2.2 and Theorem 1.1](https://arxiv.org/html/2406.12290v1)
 
-A ten-dimensional construction improves the coefficient further to $2.2070872348\ldots$ and exceeds the area limit for this entire two-band family after normalizing by dimension. [Higher-dimensional construction and exact constants](torus-product-improvement.md)
+Two higher-dimensional constructions exceed the area limit for this entire two-band family after normalizing by dimension. The six-dimensional block gives the smaller coefficient $2.2069811754$. [Constructions and exact constants](torus-product-improvement.md#six-dimensions-using-one-inverse-sheet)
 
 ## The block
 

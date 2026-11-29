@@ -20,6 +20,7 @@ THEOREMS = (
     "Erdos142TorusProduct.triangle_lift",
     "Erdos142TorusProduct.terminal_pair",
     "Erdos142TorusProduct.endpoint_sum",
+    "Erdos142TorusProduct.low_sheet_growth",
     "Erdos142TorusProduct.effective_area_bounds",
     "Erdos142Grid.torus_grid_lower",
     "Erdos142Packing.certified_roth_lower",

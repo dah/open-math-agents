@@ -60,6 +60,43 @@ theorem endpoint_sum {ι : Type*} [Fintype ι] {s t h : ι → ℝ} {cutoff : �
   by_contra! large
   linarith [large.1,large.2]
 
+/-- On the selected lower inverse sheet of the triangle, a second marker and
+an ordinary extrapolated endpoint force a doubling in the distance from an edge. -/
+theorem low_sheet_growth {v hy hz dy dz : ℝ} {x : Point} {i j : ℤ}
+    (v0 : 6/5 ≤ v) (v1 : v ≤ 5/4) (hy0 : 0 < hy) (hz0 : 0 < hz)
+    (hy1 : hy < 1/3) (hz1 : hz < 1/3)
+    (wy : |dy| < v*hy/2) (wz : |dz| < v*hz/2)
+    (hx : Block ⟨80*(1/2-v/3), v⟩ x)
+    (ht : x.t/80-(1/3-hy+hz/2)=(i:ℝ))
+    (ha : ordinate x/80-(1/8+dy-dz/2)=(j:ℝ)) :
+    2*(hy/2-dy/v) < hz/2-dz/v := by
+  have xt := time_range hx
+  have rawt : 0 < 1/3-hy+hz/2 ∧ 1/3-hy+hz/2 < 1/2 := by constructor <;> linarith
+  have im : (-1:ℝ) < (i:ℝ) ∧ (i:ℝ) < 1 := by
+    constructor <;> linarith [xt.1,xt.2,rawt.1,rawt.2]
+  have ii : (-1:ℤ) < i ∧ i < 1 := by exact_mod_cast im
+  rw [show i=0 by omega,Int.cast_zero] at ht
+  have low : Low ⟨80*(1/2-v/3), v⟩ x := hx.resolve_right (fun h => by linarith [h.start,rawt.2])
+  have xy := abs_lt.mp low.width
+  have yr := abs_lt.mp wy
+  have zr := abs_lt.mp wz
+  have dycap := mul_le_mul v1 hy1.le hy0.le (by norm_num : (0:ℝ) ≤ 5/4)
+  have dzcap := mul_le_mul v1 hz1.le hz0.le (by norm_num : (0:ℝ) ≤ 5/4)
+  have ord : ordinate x=30+x.u := by unfold ordinate; rw [low.center]; norm_num
+  have jm : (-1:ℝ) < (j:ℝ) ∧ (j:ℝ) < 1 := by
+    constructor <;> linarith [yr.1,yr.2,zr.1,zr.2,xy.1,xy.2]
+  have jj : (-1:ℤ) < j ∧ j < 1 := by exact_mod_cast jm
+  rw [show j=0 by omega,Int.cast_zero,ord] at ha
+  have rise := low.rise
+  dsimp [level] at rise
+  have tval : x.t=80*(1/3-hy+hz/2) := by linarith
+  rw [tval] at rise
+  have neg := neg_le_abs x.u
+  have vp : 0 < v := by linarith
+  apply (mul_lt_mul_iff_of_pos_right vp).mp
+  field_simp
+  nlinarith [neg]
+
 noncomputable def baseArea : ℝ := (6-Real.sqrt 6)/12
 noncomputable def markerVolume : ℝ := 21041445101/80886863266578432
 noncomputable def deletedBound : ℝ := 166728283487/269622877555261440

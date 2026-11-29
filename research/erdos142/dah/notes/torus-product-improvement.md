@@ -1,4 +1,6 @@
-# A ten-dimensional block that improves the three-term lower bound
+# Six- and ten-dimensional blocks for the three-term lower bound
+
+The six-dimensional refinement below gives the stronger coefficient $2.2069811754$ with prefactor $N(\log N)^{1/4}$. Both constructions use the same triangle. [Six-dimensional proof](#six-dimensions-using-one-inverse-sheet)
 
 29 November 2026. For the ordinary extremal function on the interval we obtain
 
@@ -77,3 +79,33 @@ $$
  \gg N\sqrt n\,S^n N^{-1/(5n)} .
 $$
 Choosing $n$ nearest to $\sqrt{\log N/(5\log(1/S))}$ gives the asserted lower bound. The integer problem still requires an upper estimate close enough to determine an asymptotic equivalent.
+
+## Six dimensions using one inverse sheet
+
+A second construction gives
+$$
+ r_3(N)\gg N(\log N)^{1/4}\exp[-2\sqrt{\log(1/A_6)\log N}],
+ \qquad 0.29591249980<A_6<0.29591249983 .
+$$
+Its exponent coefficient lies between $2.20698117530$ and $2.20698117541$. Three pairs suffice because one chosen inverse sheet forces a quantitative inequality when a marker is both a midpoint and an endpoint of the same triple.
+
+Set $H=2$ and keep $L=1/3$. Use $P=U^3\setminus D$, where $D$ requires all three pairs high and $\sum s_i\le L$. For the marker $Q$, require all three doubles $w_i=(r_i,b_i)$ in $W$ and $\sum h_i\le2L$. On the first pair take only the inverse sheet $(r_1/2,b_1/2)$ in ordinary coordinates. Write $d=b_1-1/4$ and put
+$$
+ \ell=h_1/2-d/v,\qquad \eta=10^{-8}.
+$$
+Keep only markers with $\ell\ge\eta$. This quantity lies between zero and $h_1$. The first pair of each marker is outside $U$. At its time $t=1/3-h_1/2$, the lower edge of the ordinary low fiber is $1/8+vh_1/4$, strictly above $b_1/2$.
+
+Two ordinary endpoints still cannot have a marker midpoint, by the three time deficit identities. Now suppose a marker $y$ is the midpoint of an ordinary point $x$ and another marker $z$. The first time of $x$ is $1/3-h_y+h_z/2$ in $(0,1/2)$. Its transverse coordinate is $1/8+d_y-d_z/2$ modulo one. The latter real value lies between $-1/4$ and $1$, and a negative value would represent a transverse coordinate above $3/4$, outside $U$. At the time of $x$ the affine lower-edge bound for $U$ therefore gives
+$$
+ 1/8+d_y-d_z/2>1/8+v(h_y-h_z/2)/2,
+ \qquad\text{hence}\qquad \ell_z>2\ell_y .
+$$
+
+On $P$ use the sum of the three old heights, in $[0,27]$. On $Q$ use the squared ordinary coordinates of the three doubled pairs, summed, plus $100\ell^2/\eta^2$. For a triple inside $Q$ all doubled pairs in $W$ lift ordinarily. The affine quantity $\ell$ also lifts ordinarily, so its square adds nonnegative height surplus. For a marker midpoint and one marker endpoint, the penalty surplus exceeds $200\ell_y^2/\eta^2\ge200$. The other midpoint terms cost at most 12. For an ordinary midpoint and at least one marker endpoint, the penalty contributes at least 100 and the ordinary midpoint costs at most 54. Three ordinary points obey the existing weighted inequality. Thus the bounded combined height controls the squared doubled endpoint distances with the same factor 32 as before, with weights one on $Q$ and the old weights on $P$.
+
+The untrimmed marker volume is $v^3 L^6 I_3(2)/4$, since exactly one of four inverse sheets is kept in the first pair. Write $p=h_1/2+d/v$ and $q=h_1/2-d/v$. Then $p,q>0$, $p+q<L$, and the area element for the doubled point is $v\,dp\,dq$. The loss from $q<\eta$ is at most $vL\eta(vL^2/2)^2/4$. The ordinary deletion costs at most $(2v)^3L^6 I_3(1)$. Substituting the exact values $I_3(2)=43/720$ and $I_3(1)=1/720$ gives a total volume of at least
+$$
+ S_6=a^3+v^3\left(\frac{11L^6}{2880}-\frac{L^5\eta}{16}\right),
+ \qquad A_6=S_6^{1/3}.
+$$
+The six-dimensional version of the ellipsoid argument above proves the asserted integer bound. The rational checker also verifies the two three-variable integrals and the interval for $A_6$. [Exact volume comparison](../tools/erdos142/check_product_simplex.py) · [Formal geometric declarations](../tools/erdos142/TorusProduct.lean)
