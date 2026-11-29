@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Every $n$-point integer set contains a three-term-free subset of size at least $(31/128)r_3(n)$. For long progressions the guaranteed fraction of $r_k(n)$ is $1-O(k^{-1/2})$, uniformly over every host size $n$. [Proof and comparison with the interval](arbitrary-sets.md)
+
 - For every fixed $k\ge3$, the logarithm base two of the number of progression-free sets is $(1+o(1))r_k(N)$ throughout a set of dyadic shells of density one. This includes the infinite-sequence counting question for three and four terms. [Proof and quantitative mean error](counting-on-most-scales.md)
 
 - For every positive $n$, there are $n$ three-term-free positive integers with each $x^{400}\le n^{599}$. A new 556564-point witness covers all 786 exceptions in the collaborator’s induction. [Construction and independent checks](zero-fiber-extension.md)
