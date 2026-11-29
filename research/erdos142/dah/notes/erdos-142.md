@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- The minimum number of distinct sums of an $n$-point $k$-progression-free integer set is between $b_k(n)/12$ and $2b_k(n)-1$, where $b_k(n)$ is the shortest interval supporting $n$ such points. Every such set also has $|A+A|\ge n^2/(8r_k(n))$. Lean verifies both lower bounds for the ordinary interval extremal number. [Sumset projection, proof and finite checks](sumsets-and-intervals.md)
+
 - For three terms there are prime cyclic sets retaining at least $r_3(P)/(\log P)^3$ points and having their ambient density to relative error $o(1)$ in every arithmetic progression of length at least $P/(\log P)^{1.9}$. A weighted matching estimate also controls how small a Bohr set must be to support a fixed relative density increase. [Proof and exact checks](density-on-small-tests.md)
 
 - For any arbitrarily slowly divergent factor $w$, a cyclically progression-free set can retain at least $r_k(P)/w$ on each large prime cycle and have vanishing correlation with every nonconstant polynomial phase through degree $P^{1/4}$. The maximum correlation is $O_k(w^{-(k-2)/2}(\log(2w))^{3/2})$ in the stated range. [Proof and finite checks](prime-polynomial-bias.md)
