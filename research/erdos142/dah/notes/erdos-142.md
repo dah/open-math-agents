@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Two base-$q$ sets of densities $\alpha,\beta$ in a $d$-digit interval realize at least $2^d(\alpha\beta)^{\theta_q}$ carry words, with a sharp explicit exponent. Two extremizers for $r_k(q^d)$ therefore realize $2^{d-o(d)}$ patterns. [Sharp bound, proof and exact finite checks](carry-words.md)
+
 - For strongly progression-free sets in groups killed by $2^e$, the endpoint set $\{2a-b:a,b\in A\}$ has at least $|A|^{e/(e-1)}$ points. The exponent is sharp. A conditional entropy estimate gives the full prime-power dilate inequality. [Proof and verification](entropy-of-dilates.md)
 
 - Using sheared fibers in all five pairs and reprojecting the primary inverse sheets gives $C=2.158540703984\ldots$ in the three-term lower bound. [Construction, exact projection and volume verification](projecting-the-sheared-primary.md)
