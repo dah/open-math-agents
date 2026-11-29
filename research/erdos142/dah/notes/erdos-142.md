@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For three terms there are prime cyclic sets retaining at least $r_3(P)/(\log P)^3$ points and having their ambient density to relative error $o(1)$ in every arithmetic progression of length at least $P/(\log P)^{1.9}$. A weighted matching estimate also controls how small a Bohr set must be to support a fixed relative density increase. [Proof and exact checks](density-on-small-tests.md)
+
 - For any arbitrarily slowly divergent factor $w$, a cyclically progression-free set can retain at least $r_k(P)/w$ on each large prime cycle and have vanishing correlation with every nonconstant polynomial phase through degree $P^{1/4}$. The maximum correlation is $O_k(w^{-(k-2)/2}(\log(2w))^{3/2})$ in the stated range. [Proof and finite checks](prime-polynomial-bias.md)
 
 - For every large prime $P$ there are sets in $\mathbb Z/P$ avoiding all cyclic three-term progressions, Fourier-uniform on the whole cycle, with $\log(r_3(P)/|A|)=O(\sqrt{\log(P/r_3(P))})$. More generally $U^s$ uniformity is attainable at length $k\ge2^{s-1}+1$ with the same leading log-density loss as the ordinary extremizer. [Construction and checks](prime-cycle-uniformity.md)
