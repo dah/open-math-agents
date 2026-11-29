@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- A ten-dimensional construction for three terms improves the coefficient of $\sqrt{\log N}$ to $2.188813488134$, with the same prefactor $N(\log N)^{1/4}$. Four of the doubled pairs use another copy of the ordinary two-band set. [Proof and exact volume](nested-three-term-block.md)
+
 - A six-dimensional construction for three terms gives exponent coefficient $2.201832775868$ with prefactor $N(\log N)^{1/4}$. Its additional points use time intervals determined by the transverse displacement. [Proof, exact volume and verification](curved-three-term-block.md)
 
 - For four-term progressions, every measurable nondegenerate real linear lift has circle measure at most $1/2$, attained by a half-circle. At density $s$, a specified internal point has a sharp guaranteed step measure $\max(0,s-1/2,3s-2)$. [Proof, sharpness and Lean verification](pinned-four.md)
