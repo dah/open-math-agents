@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For strongly progression-free sets in groups killed by $2^e$, the endpoint set $\{2a-b:a,b\in A\}$ has at least $|A|^{e/(e-1)}$ points. The exponent is sharp. A conditional entropy estimate gives the full prime-power dilate inequality. [Proof and verification](entropy-of-dilates.md)
+
 - Using sheared fibers in all five pairs and reprojecting the primary inverse sheets gives $C=2.158540703984\ldots$ in the three-term lower bound. [Construction, exact projection and volume verification](projecting-the-sheared-primary.md)
 
 - A linear shear of the transverse fibers gives a three-term lower-bound coefficient of $2.164940842322$. Its two-dimensional family has areas approaching $(17-6\sqrt2)/28$. [Construction, proof and exact checks](sheared-transverse-fibers.md)
