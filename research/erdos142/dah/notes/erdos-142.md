@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- When $k=p^t+1$ and only differences prime to $p$ are forbidden, the extremal density tends to $1-1/p^t$. For odd prime powers and for three terms the result gives the exact cardinality at every interval length. It determines the best asymptotic density of the sets used to remove such steps in the dilation construction. [Formulas, proof and finite checks](prime-unit-steps.md)
+
 - In the three-term ten-dimensional construction a third inverse sheet of the doubling map lowers the exponent coefficient to $2.187535119355$ with prefactor $N(\log N)^{1/4}$. Exact polyhedral projection determines the additional points. [Proof and verification](projected-three-term-block.md)
 
 - The inverse three-term extremal density and the largest relative entropy between a doubled integer draw and the sum of two independent draws have the same limiting ratios at every regularly varying comparison scale above linear. In prime vector spaces the exact entropy constant equals a function of the cap-set capacity. [Integer comparison and the required entropy assumption](pinned-entropy.md) · [Finite-field constant and proof](cap-entropy.md)
