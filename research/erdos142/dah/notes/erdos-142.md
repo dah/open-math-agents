@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Keeping an alternating term in the last Rankin shell lowers the eight-term exponent coefficient to $3.74261687$ and the fourteen- through sixteen-term coefficient to $6.96690872$. [Proof and exact checks](parity-terminal-shell.md)
+
 - For the four-term height inequality, the maximum measure over all measurable circle sets is $1/2$ at every odd multiplier and $5/9$ at every even multiplier coprime to three. Exceeding $13/23$ requires a multiplier divisible by 138. [Proof and finite certificates](four-circle-obstructions.md)
 
 - For fixed $k$, the coefficient in the Rankin lower bound can be taken at most $k^{29/80}(\log(2k))^{O(1)}$ as $k$ grows. A prime-power argument reduces the remaining coefficient choices to polynomials over one prime field. [Proof and checks](prime-polynomial-lifts.md)

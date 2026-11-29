@@ -1,5 +1,7 @@
 # Polynomial circle lifts near the classical interval width
 
+Allowing an alternating component in the last shell gives smaller coefficients at eight and fourteen through sixteen terms. [Parity-corrected shell](parity-terminal-shell.md)
+
 For a circle progression of polynomial degree $D$, Rankin’s usual real-coordinate construction uses an interval of measure $2^{-D}$. At every length $k\ge 3D+2$ there is a scalar circle coordinate lifting all degrees up to $D$ on a domain of strictly larger measure. The result includes $D=1$, $k=5$ and $D=2$, $k=8$. The quantitative two-grid estimate gives a different improvement when $k$ is large compared with $D$. [Definition and integer transfer](polynomial-circle-lifts.md)
 
 For small fixed lengths the following explicit domains improve the coefficient $C$ in
