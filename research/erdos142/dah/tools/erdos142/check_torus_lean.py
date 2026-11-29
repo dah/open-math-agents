@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 
 MODULES = (
-    "TorusBlock", "TorusWeighted", "TorusProduct", "TorusTransfer", "TorusGrid", "TorusPacking", "TorusIntegerBound",
+    "TorusBlock", "TorusWeighted", "TorusProduct", "TorusWider", "TorusTransfer", "TorusGrid", "TorusPacking", "TorusIntegerBound",
     "TorusAsymptotic", "FourTorus", "IntervalLifts",
 )
 THEOREMS = (
@@ -22,6 +22,10 @@ THEOREMS = (
     "Erdos142TorusProduct.endpoint_sum",
     "Erdos142TorusProduct.low_sheet_growth",
     "Erdos142TorusProduct.effective_area_bounds",
+    "Erdos142TorusWider.high_lift",
+    "Erdos142TorusWider.high_deficits",
+    "Erdos142TorusWider.lower_growth",
+    "Erdos142TorusWider.upper_growth",
     "Erdos142Grid.torus_grid_lower",
     "Erdos142Packing.certified_roth_lower",
     "Erdos142Integer.roth_lower",
@@ -59,7 +63,7 @@ def main():
             command = [lean, "-DwarningAsError=true", "-R", str(source), "-o",
                        str(Path(output) / f"{module}.olean"), str(source / f"{module}.lean")]
             run(command, cwd=project, env=env, check=True)
-        statements = ["import TorusAsymptotic", "import TorusProduct", "import FourTorus", "import IntervalLifts",
+        statements = ["import TorusAsymptotic", "import TorusWider", "import FourTorus", "import IntervalLifts",
                       *(f"#print axioms {name}" for name in THEOREMS)]
         audit = check_output([lean, "-DwarningAsError=true", "--stdin"], cwd=project, env=env,
                              input="\n".join(statements) + "\n", text=True)

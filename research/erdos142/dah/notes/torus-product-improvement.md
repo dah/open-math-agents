@@ -1,6 +1,8 @@
 # Six- and ten-dimensional blocks for the three-term lower bound
 
-The six-dimensional refinement below gives the stronger coefficient $2.2069811754$ with prefactor $N(\log N)^{1/4}$. Both constructions use the same triangle. [Six-dimensional proof](#six-dimensions-using-one-inverse-sheet)
+A subsequent eight-dimensional construction gives $2.2049154946$. [Proof and exact volume](torus-wide-product.md)
+
+The six-dimensional refinement below gives the coefficient $2.2069811754$ with prefactor $N(\log N)^{1/4}$. Both constructions use the same triangle. [Six-dimensional proof](#six-dimensions-using-one-inverse-sheet)
 
 29 November 2026. For the ordinary extremal function on the interval we obtain
 
