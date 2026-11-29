@@ -11,6 +11,8 @@ Here $2A$ denotes dilation. Keeping the even copy alone attains $|A_N|$. Even wh
 
 ## Progression-free rows from a finite-field norm
 
+Lev used this anisotropic quadratic graph for a Fourier-uniform cap in characteristic three. The same norm identity works in every odd characteristic. Here we need an additional estimate for each nonzero norm sphere and an integer lifting argument to control both copies. [Shao's account of Lev's construction, §4](https://arxiv.org/html/2611.29676v1#S4)
+
 For an odd prime $p$, choose a nonsquare $d$ and write $Q(u)=u_1^2-du_2^2$ over $\mathbb F_p$. Let $[a]_p\in\{0,\ldots,p-1\}$ be the integer representative. With $B=4p$, use the rows
 
 $$
