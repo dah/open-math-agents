@@ -1,5 +1,7 @@
 # Lower bounds from lifting polynomial progressions on the circle
 
+A subsequent argument counts the coarse patterns using a finite family of rational polynomials and improves the coefficient bound to $k^{3/8}(\log(2k))^{O(1)}$. [Proof and verification](rational-polynomial-lifts.md)
+
 Write $n=\lceil\log_2 k\rceil$ and let $k\ge3$ be fixed as $N$ tends to infinity. There is a choice of coefficients $C_k$ for which
 
 $$
