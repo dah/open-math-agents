@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- A linear shear of the transverse fibers gives a three-term lower-bound coefficient of $2.164940842322$. Its two-dimensional family has areas approaching $(17-6\sqrt2)/28$. [Construction, proof and exact checks](sheared-transverse-fibers.md)
+
 - Allowing a positive carry in the lifted transverse coordinate improves the three-term exponent coefficient to $2.170110106320$. The planar fibers have area arbitrarily close to $29/96$. [Proof, exact volume and midpoint checks](one-sided-transverse-carries.md)
 
 - For three terms, a twelve-dimensional construction gives a lower bound with coefficient $2.181018871416$ multiplying $\sqrt{\log N}$ in the exponential loss. The two-dimensional fibers use separate real lifts of a circle coordinate and its double. [Construction, exact volume and verification](character-fibers.md)

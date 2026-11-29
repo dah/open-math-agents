@@ -31,19 +31,17 @@ def profiles(bands):
     return width, reflected, mass
 
 
-def volume():
+def union_volume(width, reflected, area, cost, cutoff):
     old, q, e = first_profiles()
-    width, reflected, area = profiles(J)
-    def integrate(first, other, cutoff):
-        first = scale(first, COST)
-        value = integrate_jumps([first]+[other]*(PAIRS-1), cutoff)
-        assert value == box_integral(first, other, PAIRS, cutoff) > 0
+    def integrate(first, other, limit):
+        first = scale(first, cost)
+        value = integrate_jumps([first]+[other]*(PAIRS-1), limit)
+        assert value == box_integral(first, other, PAIRS, limit) > 0
         return value
     base = F(1, 2)-V/12-1/(8*V)
-    deleted = integrate(old, reflected, CUTOFF/2)
-    added_q, added_e = (integrate(first, width, CUTOFF)/4 for first in (q,e))
+    deleted = integrate(old, reflected, cutoff/2)
+    added_q, added_e = (integrate(first, width, cutoff)/4 for first in (q,e))
     total = base*area**(PAIRS-1)-deleted+added_q+added_e
-    assert F('0.30809581140647')**PAIRS < total < F('0.30809581140648')**PAIRS
     print('exact two-dimensional area', area)
     print('exact ordinary deletion', deleted, 'second', added_q, 'third', added_e)
     print('exact union volume', total)
@@ -51,6 +49,12 @@ def volume():
         ctx.prec = 60
         normalized = (decimal(total).ln()/PAIRS).exp()
         print('normalized area', normalized, 'coefficient', 2*(-normalized.ln()).sqrt())
+    return total
+
+
+def volume():
+    total = union_volume(*profiles(J), COST, CUTOFF)
+    assert F('0.30809581140647')**PAIRS < total < F('0.30809581140648')**PAIRS
     return total
 
 
