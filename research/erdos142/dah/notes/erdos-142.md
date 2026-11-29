@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- A single interval of measure $Q/(Q+1)$ admits a nonnegative square-height contrast exactly from length $1+2\sum_{q\le Q}\varphi(q)$ onward. A bounded-coefficient construction gives a finite lower estimate uniform in $k$ and in host size. [Proof and integer checks](farey-step-shell.md)
+
 - Keeping an alternating term in the last Rankin shell lowers the eight-term exponent coefficient to $3.74261687$ and the fourteen- through sixteen-term coefficient to $6.96690872$. [Proof and exact checks](parity-terminal-shell.md)
 
 - For the four-term height inequality, the maximum measure over all measurable circle sets is $1/2$ at every odd multiplier and $5/9$ at every even multiplier coprime to three. Exceeding $13/23$ requires a multiplier divisible by 138. [Proof and finite certificates](four-circle-obstructions.md)
