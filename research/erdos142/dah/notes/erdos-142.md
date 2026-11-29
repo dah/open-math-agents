@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Explicit quadratic circle lifts give exponent coefficients $4.01218047$ for eight terms, $7.44195076$ for nine through eleven, $7.40540707$ for twelve and thirteen, and $7.29806222$ for fourteen through sixteen. A general argument enlarges the classical degree-$D$ interval measure at every length $k\ge3D+2$. [Proof and exact checks](short-polynomial-lifts.md)
+
 - In the Rankin lower bound, the coefficient of $(\log N)^{1/\lceil\log_2 k\rceil}$ can be taken at most $k^{9/20+o(1)}$ as $k$ grows. O’Bryant’s coefficient is $k^{1/2+o(1)}$ in the same normalization. This improves the dependence on the fixed progression length through many stages of the construction. [Polynomial lifts and integer bound](polynomial-circle-lifts.md)
 
 - Every $n$-point integer set contains a three-term-free subset of size at least $(31/128)r_3(n)$. For long progressions the guaranteed fraction of $r_k(n)$ is $1-O(k^{-1/2})$, uniformly over every host size $n$. [Proof and comparison with the interval](arbitrary-sets.md)

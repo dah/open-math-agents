@@ -13,6 +13,8 @@ $n2^{(n-1)/2}(\log 2)^{(n-1)/n}=k^{1/2+o(1)}$. The two limits are successive. Th
 
 ## A circle set for every degree up to $D$
 
+A complementary construction improves the single-interval measure $2^{-D}$ for every $k\ge3D+2$, including lengths too short for estimate (1) to help. [Finite-length lifts](short-polynomial-lifts.md)
+
 For a measurable set $T\subset\mathbb R/\mathbb Z$ and positive integer $b$, use the coordinate $u(t)=\{bt\}$. Say it lifts degree $D$ at length $k$ when the following holds for each $0\le e\le D$. If a real polynomial $P$ of degree at most $e$ satisfies $P(j)\bmod1\in T$ for $0\le j<k$, there is a real polynomial of degree at most $e$ whose values there are $u(P(j)\bmod1)$. In particular the order-$e$ differences of the two sequences agree after multiplying the input by $b$ and reducing modulo one.
 
 There is an absolute $C$ such that, for all sufficiently large $k$ and $1\le D\le k^{1/5}$, there is an open set $T$ of measure $s$ lifting degree $D$ with
