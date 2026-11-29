@@ -88,6 +88,54 @@ def designed_grids(k, e, denom):
     return count
 
 
+def stages_at_sixteen():
+    """Feed square heights of modular quadratics into the quartic stage."""
+    assert sum(map(abs, coefficients(3, 1))) == 6
+    assert sum(map(abs, coefficients(5, 3))) == 22
+    modulus = 2**20 * 3
+    count = zero_top = 0
+    for seed, sign in product(range(19), (-1, 1)):
+        heights = [0]*16
+        top_sum = 0
+        for i in range(1, 4):
+            top = ((seed + 3*i) % 3 - 1) * (seed % 4)
+            ordinary = [modulus//6 + i*seed*j + top*comb(j, 2) for j in range(16)]
+            u = [q + sign*(-1)**(i+j)*(modulus//8) for j, q in enumerate(ordinary)]
+            assert all(0 < 3*x < modulus for x in u)
+            assert all(apply(coefficients(3, 0), u[j:]) % modulus == 0 for j in range(13))
+            assert apply(coefficients(3, 0), u) != 0
+            assert identity(u, 2, 1) == bool(top)
+            top_sum += top**2
+            heights = [h+x*x for h, x in zip(heights, u)]
+
+        assert all(apply(coefficients(5, 3), heights[j:]) == 0 for j in range(8))
+        leading = apply(coefficients(4, 3), heights)
+        assert leading == 8*comb(4, 2)*top_sum
+        # An integer label vector can lose its top degree while retaining a
+        # nonconstant alternating component. The transfer permits exactly this.
+        assert leading or len(set(heights)) > 1
+        zero_top += leading == 0
+
+        # A second rational circle projection, with actual changes of integer
+        # representatives. The heights are congruent modulo m to their small
+        # polynomial residuals after expanding the first squares.
+        m = modulus//12
+        residual = [sum((i*seed*j + ((seed+3*i) % 3-1)*(seed % 4)*comb(j, 2))**2
+                        for i in range(1, 4)) for j in range(16)]
+        assert all((h-v) % m == 0 for h, v in zip(heights, residual))
+        # For smaller directions test the full inherited alternating quadratic.
+        for denominator in (m, 100*max(heights)):
+            w = denominator//25
+            u = [(w+h) % denominator for h in heights]
+            if any(x == 0 or 11*x >= denominator for x in u):
+                continue
+            assert all(apply(coefficients(5, 3), u[j:]) == 0 for j in range(8))
+            assert (apply(coefficients(4, 3), u) - leading) % denominator == 0
+            identity(u, 4, 3)
+            count += 1
+    return count, zero_top
+
+
 if __name__ == "__main__":
     print("Polynomial pairs:", symbolic_examples(), flush=True)
     print("Quadratic modular words, alternating, positive:",
@@ -95,6 +143,7 @@ if __name__ == "__main__":
     print("Quartic modular words, alternating, positive:",
           *modular_examples(14, 4, 10, range(11, 18)), flush=True)
     print("Designed nonordinary words:", designed_grids(8, 2, 3) + designed_grids(14, 4, 10))
+    print("Two-stage projections and nonconstant lower-degree label cases:", *stages_at_sixteen())
     for k in (8, 14, 15, 16, 26, 27, 28, 32, 64):
         n = (k-1).bit_length()
         degree = 2**(n-2)

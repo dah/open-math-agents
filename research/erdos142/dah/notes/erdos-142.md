@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- With two linear circle charts the exact maximum measures at five, six, seven and eight terms are $7/12,3/5,9/14,31/48$. Six charts and a transfer that preserves the alternating term give $C_{16}=6.5675852121$ in the fixed-length Rankin lower bound. [Sharp chart bounds and coefficients at each length](asymmetric-linear-charts.md) · [Two-stage proof and Lean identity](parity-stage-transfer.md)
+
 - A single interval of measure $Q/(Q+1)$ admits a nonnegative square-height contrast exactly from length $1+2\sum_{q\le Q}\varphi(q)$ onward. A bounded-coefficient construction gives a finite lower estimate uniform in $k$ and in host size. [Proof and integer checks](farey-step-shell.md)
 
 - Keeping an alternating term in the last Rankin shell lowers the eight-term exponent coefficient to $3.74261687$ and the fourteen- through sixteen-term coefficient to $6.96690872$. [Proof and exact checks](parity-terminal-shell.md)

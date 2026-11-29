@@ -40,8 +40,39 @@ theorem fourteen_squares (a b c d e f g h i j k l m n : ℝ)
   rw [hn, hm, hl, hk, hj, hi, hh, hg]
   ring
 
+/-- The sixteen-point contrast on a quartic with an alternating quadratic part. -/
+theorem sixteen_squares (a b c d e f g h i j k l m n o p : ℝ)
+    (hi : i = a - 2*b - 2*c + 6*d - 6*f + 2*g + 2*h)
+    (hj : j = b - 2*c - 2*d + 6*e - 6*g + 2*h + 2*i)
+    (hk : k = c - 2*d - 2*e + 6*f - 6*h + 2*i + 2*j)
+    (hl : l = d - 2*e - 2*f + 6*g - 6*i + 2*j + 2*k)
+    (hm : m = e - 2*f - 2*g + 6*h - 6*j + 2*k + 2*l)
+    (hn : n = f - 2*g - 2*h + 6*i - 6*k + 2*l + 2*m)
+    (ho : o = g - 2*h - 2*i + 6*j - 6*l + 2*m + 2*n)
+    (hp : p = h - 2*i - 2*j + 6*k - 6*m + 2*n + 2*o) :
+    a^2 - b^2 - 7*c^2 + 7*d^2 + 21*e^2 - 21*f^2 - 35*g^2 + 35*h^2 +
+      35*i^2 - 35*j^2 - 21*k^2 + 21*l^2 + 7*m^2 - 7*n^2 - o^2 + p^2 =
+      140*(a - b - 3*c + 3*d + 3*e - 3*f - g + h)^2 := by
+  have hj' : j = 2*a - 3*b - 6*c + 10*d + 6*e - 12*f - 2*g + 6*h := by
+    linarith only [hi, hj]
+  have hk' : k = 6*a - 10*b - 15*c + 30*d + 10*e - 30*f + 10*h := by
+    linarith only [hi, hj, hk]
+  have hl' : l = 10*a - 14*b - 30*c + 45*d + 30*e - 50*f - 10*g + 20*h := by
+    linarith only [hi, hj, hk, hl]
+  have hm' : m = 20*a - 30*b - 54*c + 90*d + 45*e - 90*f - 10*g + 30*h := by
+    linarith only [hi, hj, hk, hl, hm]
+  have hn' : n = 30*a - 40*b - 90*c + 126*d + 90*e - 135*f - 30*g + 50*h := by
+    linarith only [hi, hj, hk, hl, hm, hn]
+  have ho' : o = 50*a - 70*b - 140*c + 210*d + 126*e - 210*f - 35*g + 70*h := by
+    linarith only [hi, hj, hk, hl, hm, hn, ho]
+  have hp' : p = 70*a - 90*b - 210*c + 280*d + 210*e - 294*f - 70*g + 105*h := by
+    linarith only [hi, hj, hk, hl, hm, hn, ho, hp]
+  rw [hi, hj', hk', hl', hm', hn', ho', hp']
+  ring
+
 end Erdos142ParityShell
 
 #print axioms Erdos142ParityShell.quadratic_contrast_small
 #print axioms Erdos142ParityShell.eight_squares
 #print axioms Erdos142ParityShell.fourteen_squares
+#print axioms Erdos142ParityShell.sixteen_squares

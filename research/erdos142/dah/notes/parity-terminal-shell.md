@@ -1,5 +1,7 @@
 # Keeping the alternating term in the last Rankin shell
 
+The alternating term can also pass to the next shell. This improves the sixteen-term coefficient further to $6.5675852121$. [Two-stage transfer](parity-stage-transfer.md)
+
 For the ordinary integer extremum, with natural logarithms and $n=\lceil\log_2 k\rceil$, the bound
 
 $$

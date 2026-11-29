@@ -1,5 +1,7 @@
 # A lower bound for every fixed progression length at least five
 
+Allowing different gaps on opposite sides of a chart gives sharp two-chart measures and stronger fixed-length coefficients. [Exact two-chart bounds and six-chart examples](asymmetric-linear-charts.md)
+
 28 November 2026. Write $n=\lceil\log_2 k\rceil$ for fixed $k\ge5$, and use natural logarithms elsewhere. Then
 
 $$
