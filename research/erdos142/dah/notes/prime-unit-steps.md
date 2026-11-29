@@ -15,6 +15,8 @@ Fix a prime $p$, let $P=p^t$ with $t\ge1$, and put $k=P+1$. Write $H(N)$ for the
   \tag{2}
   $$
 
+The remaining powers of two now have an exact two-part formula at every interval length. [Odd-step counting theorem](even-prime-unit-steps.md)
+
 For instance, forbidding three-term progressions of odd step on $[0,12)$ allows seven elements. The ordinary three-term extremal function forbids even steps too. The connection with the integer problem is an exact limitation on the construction that fills $p$ residue classes and then uses a translated set to remove all steps prime to $p$. At $k=p^t+1$ the largest possible asymptotic density of any such set is $1-1/p^t$. Deleting one residue modulo $p^t$ attains it. The formulas above allow the set used for deletion to depend on the interval length. [Dilation construction for the ordinary extremal function](uniform-doubling.md#longer-progressions)
 
 ## Constructions
