@@ -9,6 +9,8 @@ $$
 
 All logarithms here are natural. Elsholtz, Hunter, Proske and Sauermann obtained $2\sqrt{\log(24/7)}\approx2.220039$ as the constant multiplying $\sqrt{\log N}$. Our bound gives $2\sqrt{\log(1/A_*)}\approx2.207093$. They asked whether a larger two-dimensional block satisfying their midpoint condition could improve the constant. Our block has limiting area $A_*\approx0.295876$, compared with their $7/24\approx0.291667$. It uses one transverse interval in its lower band and two antipodal intervals in its upper band. We use their level-set and torus-projection method, with the transfer given below. The upper bound for $r_3(N)$ remains a separate problem. [Published construction, Propositions 2.1–2.2 and Theorem 1.1](https://arxiv.org/html/2406.12290v1)
 
+A ten-dimensional construction improves the coefficient further to $2.2070872348\ldots$ and exceeds the area limit for this entire two-band family after normalizing by dimension. [Higher-dimensional construction and exact constants](torus-product-improvement.md)
+
 ## The block
 
 Represent the torus by $[0,1)^2$ with coordinates $(t,a)$. Fix $6/5\le v\le5/4$ and write $l(t)=1/2+v(t-1/3)$. On $0\le t<1/2$ take one open interval in $a$, centered at $3/8$, of width $b(t)=\min(1/2,l(t))$. On $1/2\le t<5/6$ take two open intervals, centered at $1/8$ and $5/8$, each of width $c(t)/2$, where
@@ -120,7 +122,7 @@ $$
  r_3(N)\gg N d^{-1/2}\exp[-d\log(1/A_*)-(\log N)/d].
 $$
 
-Taking $d$ to be a nearest integer to $\sqrt{\log N/\log(1/A_*)}$ proves the stated bound. Rounding $d$ alters the optimized exponent by $O(1/d)$.
+Taking $d$ to be a nearest integer to $\sqrt{\log N/\log(1/A_*)}$ gives the trimmed bound with the factor $(\log N)^{-1/4}$. Rounding $d$ alters the optimized exponent by $O(1/d)$.
 
 ## A finite-grid proof of the transfer
 
