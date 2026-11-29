@@ -67,13 +67,18 @@ def inverse(r, a):
     return h, h / 2 - (a - F(1, 4)) / V
 
 
-def first_gap(cells):
+def first_projections(cells):
     ordinary = [polygon([row[2:] for row in part]) for part in bands(H, Q)]
     added = []
     for (tau, sigma), pieces in zip(SHEETS, cells):
         for piece in pieces:
             added.append([(KNEE - h / 2 + F(tau, 2),
                            F(1, 8) + V * (h / 2 - q) / 2 + F(sigma, 2)) for h, q in piece])
+    return ordinary, added
+
+
+def first_gap(cells):
+    ordinary, added = first_projections(cells)
     # 0 <= h <= 1, 0 <= q <= h, and |V(h/2-q)| <= 1/2.
     region = polygon([(-1, 1, 0), (V / 2, -V, -F(1, 2)), (-V / 2, V, -F(1, 2))])
     gaps = [region]
