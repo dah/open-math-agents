@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- In every abelian group, a finite three-term-free set with $n$ points and $s$ sums satisfies $n/s\ll(r_3(s)/s)^\theta$ for an absolute $\theta>0$. A homomorphism to a group with $O(\log(2s/n))$ generators retains half the points. This uses the sumset size even when the ambient group is infinite. [Proof and finite checks](abelian-cap-compression.md)
+
 - A third part above a gap in the ten-dimensional sumset improves the three-term coefficient to $2.186447724071$. It uses three inverse sheets and a convex height with two affine pieces. [Proof, rational volumes and independent projection checks](filling-a-sumset-gap.md)
 
 - Every $a$-dimensional torus block with strict midpoint height has $\mu(B)/\mu^*(B+B)\le 0.84144^a$. This bounds how much the sumset method can improve the three-term exponent. A sharp finite-field inequality for individual midpoint counts also yields bounds for coupled and independent sum entropy. [Proof and exact finite checks](cap-sumset-expansion.md)
