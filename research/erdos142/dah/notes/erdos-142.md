@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- Compressing a ten-dimensional torus construction using its missing sums improves the three-term lower-bound coefficient from $2.187535119355$ to $2.187522950233$. The same projection applied to Euclidean lattice annuli gives a $\sqrt{\log N}$ prefactor at Behrend's classical exponential coefficient. [Torus proof and exact missing volume](compressed-torus-block.md) · [Lattice proof and finite checks](lattice-annuli.md)
+
 - For any arbitrarily slowly growing $w(N)$, a $k$-free set of size at least $r_k(N)/w(N)$ can cover almost every possible integer sum while its differences occupy $o(N)$ values. Another such set covers almost every possible difference while its sums occupy $o(N)$ values. [Construction and verification](near-extremal-sums-and-differences.md)
 
 - Under the sole constraint $|A+A|\le K|A|$, the least proportion of ordered $k$-term progressions is bounded on both sides by the inverse interval-density function at constant shifts of $\log K$. Every Rényi sum entropy of order below one also controls the mean logarithmic midpoint deficit. At Shannon order this control fails even for uniform sets approaching the minimum entropy increase. [Progression counts](sumset-supersaturation.md) · [Entropy bounds and counterexample](renyi-sum-entropy.md)

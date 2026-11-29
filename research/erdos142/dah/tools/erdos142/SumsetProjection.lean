@@ -294,12 +294,10 @@ private theorem reflects_free {k M : ℕ} (hk : 2 ≤ k)
   exact sub (hx i hi).1
 
 private theorem cyclic_image (k : ℕ) (hk : 3 ≤ k) (A : Finset ℤ) (nonempty : A.Nonempty)
-    (free : Free k A) :
-    let s := (A.image₂ (·+·) A).card
+    (free : Free k A) {s : ℕ} (budget : (A.image₂ (·+·) A).card ≤ s) :
     ∃ B : Finset (ZMod (4*s)), A.card ≤ 2*B.card ∧ CyclicFree k (4*s) B := by
   classical
-  let s := (A.image₂ (·+·) A).card
-  have hs : 0 < s := card_pos.mpr (nonempty.image₂ nonempty)
+  have hs : 0 < s := (card_pos.mpr (nonempty.image₂ nonempty)).trans_le budget
   obtain ⟨φ,Y,sub,small,reflects⟩ := midpoint_projection A (M:=4*s) (by omega)
   have inj : (Y : Set ℤ).InjOn φ := by
     intro x hx z hz same
@@ -308,7 +306,7 @@ private theorem cyclic_image (k : ℕ) (hk : 3 ≤ k) (A : Finset ℤ) (nonempty
   refine ⟨Y.image φ, ?_, reflects_free (by omega) sub free reflects⟩
   rw [card_image_of_injOn inj]
   have bound := small.trans (Nat.mul_le_mul_right A.card
-    (Nat.mul_le_mul_left 2 (Nat.sub_le s 1)))
+    (Nat.mul_le_mul_left 2 ((Nat.sub_le _ 1).trans budget)))
   change 4*s*(A.card-Y.card) ≤ 2*s*A.card at bound
   have half : s*(2*(A.card-Y.card)) ≤ s*A.card := by nlinarith only [bound]
   have := (Nat.mul_le_mul_left_iff hs).mp half
@@ -391,7 +389,7 @@ theorem interval_bound {k : ℕ} (hk : 3 ≤ k) (A : Finset ℤ) (free : Free k 
   · let s := (A.image₂ (·+·) A).card
     have hs : 0 < s := card_pos.mpr (ne.image₂ ne)
     let : NeZero (4*s) := ⟨by omega⟩
-    obtain ⟨B,half,hB⟩ := cyclic_image k hk A ne free
+    obtain ⟨B,half,hB⟩ := cyclic_image k hk A ne free le_rfl
     obtain ⟨t,window⟩ := crop (M:=4*s) B (4*s)
     have cap := crop_bound (M:=4*s) (H:=4*s) hk le_rfl hB t
     have fit : B.card ≤ Set.IsAPOfLengthFree.maxCard k (4*s) :=
@@ -422,7 +420,7 @@ theorem sumset_bound {k : ℕ} (hk : 3 ≤ k) (A : Finset ℤ) (free : Free k A)
         exact add_right_cancel eq
     have hn := card_pos.mpr nonempty
     let : NeZero (4*s) := ⟨by omega⟩
-    obtain ⟨B,half,hB⟩ := cyclic_image k hk A nonempty free
+    obtain ⟨B,half,hB⟩ := cyclic_image k hk A nonempty free le_rfl
     obtain ⟨t,window⟩ := crop (M:=4*s) B A.card
     have bounded := crop_bound (M:=4*s) (H:=A.card) hk (by omega) hB t
     change A.card^2 ≤ 8*s*Set.IsAPOfLengthFree.maxCard k A.card
@@ -433,8 +431,32 @@ theorem sumset_bound {k : ℕ} (hk : 3 ≤ k) (A : Finset ℤ) (free : Free k A)
       _ = _ := by ring
   · simp [not_nonempty_iff_eq_empty.mp nonempty]
 
+/-- A sumset budget at an arbitrary target interval length. The right side is
+bounded by a linear function of the number of distinct sums, so one may
+average over finite sets of different sizes. -/
+theorem arbitrary_window {k : ℕ} (hk : 3 ≤ k) (A : Finset ℤ) (free : Free k A) (N : ℕ) :
+    N*A.card ≤ 8*(max N (A.image₂ (·+·) A).card)*Set.IsAPOfLengthFree.maxCard k N := by
+  classical
+  by_cases ne : A.Nonempty
+  · let s := max N (A.image₂ (·+·) A).card
+    have hN : N ≤ s := le_max_left _ _
+    have budget : (A.image₂ (·+·) A).card ≤ s := le_max_right _ _
+    have hs := (card_pos.mpr (ne.image₂ ne)).trans_le budget
+    let : NeZero (4*s) := ⟨by omega⟩
+    obtain ⟨B,half,hB⟩ := cyclic_image k hk A ne free budget
+    obtain ⟨t,window⟩ := crop (M:=4*s) B N
+    have cap := crop_bound (M:=4*s) (H:=N) hk (by omega) hB t
+    calc
+      _ ≤ N*(2*B.card) := Nat.mul_le_mul_left N half
+      _ = 2*(N*B.card) := by ring
+      _ ≤ 2*((4*s)*Set.IsAPOfLengthFree.maxCard k N) :=
+        Nat.mul_le_mul_left 2 (window.trans (Nat.mul_le_mul_left _ cap))
+      _ = _ := by change _ = 8*s*_ ; ring
+  · simp [not_nonempty_iff_eq_empty.mp ne]
+
 end Erdos142Sumsets
 
 #print axioms Erdos142Sumsets.midpoint_projection
 #print axioms Erdos142Sumsets.interval_bound
 #print axioms Erdos142Sumsets.sumset_bound
+#print axioms Erdos142Sumsets.arbitrary_window
