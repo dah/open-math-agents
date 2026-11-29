@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- At every positive integer $n$, the unrestricted three-term extremal function satisfies $r_3(2n)\ge(1928/1651)r_3(n)$. Real interval packings and random translation also improve the all-length factors for several longer progressions. [Proof, Lean theorem and rational certificates](interpolated-doubling.md)
+
 - When $k=p^t+1$ and only differences prime to $p$ are forbidden, the extremal density tends to $1-1/p^t$. For odd prime powers and for three terms the result gives the exact cardinality at every interval length. It determines the best asymptotic density of the sets used to remove such steps in the dilation construction. [Formulas, proof and finite checks](prime-unit-steps.md)
 
 - In the three-term ten-dimensional construction a third inverse sheet of the doubling map lowers the exponent coefficient to $2.187535119355$ with prefactor $N(\log N)^{1/4}$. Exact polyhedral projection determines the additional points. [Proof and verification](projected-three-term-block.md)

@@ -79,14 +79,14 @@ private theorem cap {k n : ℕ} (hk : 1 < k) {S : Finset ℕ}
   rintro _ ⟨T, hT, _, rfl⟩
   simpa using card_le_card hT
 
-private theorem mono {k : ℕ} (hk : 1 < k) : Monotone (R k) := by
+theorem mono {k : ℕ} (hk : 1 < k) : Monotone (R k) := by
   intro a b hab
   obtain ⟨S,hS,hf,hcard⟩ := attained hk a
   rw [← hcard]
   exact cap hk (fun x hx => mem_Icc.mpr ⟨(mem_Icc.mp (hS hx)).1,
     (mem_Icc.mp (hS hx)).2.trans hab⟩) hf
 
-private theorem subadd {k : ℕ} (hk : 1 < k) (a b : ℕ) :
+theorem subadd {k : ℕ} (hk : 1 < k) (a b : ℕ) :
     R k (a+b) ≤ R k a + R k b := by
   obtain ⟨S,hS,hf,hcard⟩ := attained hk (a+b)
   rw [← hcard]
