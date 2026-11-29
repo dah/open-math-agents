@@ -45,3 +45,16 @@ The Lean kernel checked both `Erdos142Zero.finite_witness` and `Erdos142Zero.gap
 The proof tests the mixed midpoint condition in two short sum tables. The 13800 regular rows are a full product of 300 inner rows $I$ and the 46 middle digits $B$. Store $i+j+1$ for $i,j\in I$ and $b+c+398$ for $b,c\in B$. If $397t+r$ is the exceptional midpoint row, the possible carries require one of the pairs $(2r,2t+2)$, $(2r+397,2t+1)$, or $(2r+794,2t)$ to occur in the two tables. At every selected row all three possibilities are excluded. Each ordinary row passes a separate reflected-bit-set test following the collaborator's IntegerMask lemma.
 
 Run `python3 tools/erdos142/check_zero_lean.py --project PATH_TO_FORMAL_CONJECTURES` using the event's pinned Lean project and Mathlib cache. [Mixed-radix lemmas](../tools/erdos142/ZeroFiber.lean) · [Finite digit and sum certificates](../tools/erdos142/ZeroFiberData.lean) · [Cardinality, freeness and power proofs](../tools/erdos142/ZeroFiberWitness.lean) · [Replay script](../tools/erdos142/check_zero_lean.py) · [Pinned project](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
+
+## Unconditional all-size theorem in Lean
+
+The checked declaration `Erdos142Zero.one_based` quantifies over every positive $n$. It returns a finite set of cardinality exactly $n$ with the stated coordinate and progression conditions. The declaration `Erdos142Zero.uniform_erdos142` gives $n\le r_k(N)$ whenever $k\ge3$ and $n^{599}\le N^{400}$. Both theorems and the intermediate `all_sizes` have only the three standard axioms in their reports.
+
+The proof imports the collaborator's `RefAll`, uses its induction outside the exception interval, and shrinks the new finite witness to the required cardinality inside that interval. To replay the combined proof, pass the two pinned source directories and the pinned formal-conjectures checkout to the same checker.
+
+```sh
+python3 tools/erdos142/check_zero_lean.py --project PATH_TO_FORMAL_CONJECTURES \
+  --parent PATH_TO_WROBLEWSKI_PROOF --punctured PATH_TO_WROBLEWSKI_599_400 --jobs 2
+```
+
+[All-size proof](../tools/erdos142/ZeroFiberUniform.lean) · [Parent sources](https://github.com/connoranderson/open-math-agents/tree/f463864d578dee60b0cd3e12efa3ada9f4beeca5/research/erdos-142/wroblewski-proof) · [Punctured theorem sources](https://github.com/connoranderson/open-math-agents/tree/5650e70a91a0e053a4da46073b6b05ad0d031622/research/erdos-142/wroblewski-599-400)

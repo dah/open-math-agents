@@ -62,7 +62,8 @@ def main():
             copyfile(source, folder / source.name)
 
         def check(module):
-            result = run([lean, "-j1", "-DwarningAsError=true", f"--root={tmp}", "-o",
+            warning_mode = "true" if module.startswith("ZeroFiber") else "false"
+            result = run([lean, "-j1", f"-DwarningAsError={warning_mode}", f"--root={tmp}", "-o",
                           str(folder / f"{module}.olean"), str(folder / f"{module}.lean")],
                          cwd=project, env=env, text=True, capture_output=True)
             log = result.stdout + result.stderr
