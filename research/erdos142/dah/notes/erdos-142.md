@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- The inverse three-term extremal density and the largest relative entropy between a doubled integer draw and the sum of two independent draws have the same limiting ratios at every regularly varying comparison scale above linear. In prime vector spaces the exact entropy constant equals a function of the cap-set capacity. [Integer comparison and the required entropy assumption](pinned-entropy.md) · [Finite-field constant and proof](cap-entropy.md)
+
 - The full list of pairwise difference counts can agree for a three-term extremizer at $N=23$ and a set containing progressions. At every large $N$, any prescribed divergent loss from $r_k(N)$ permits such a pair where every fixed-length-progression-free subset of the partner has vanishing relative size. [Construction and exact examples](homometric-extremizers.md)
 
 - For prime cyclic sets with a constant three-term deficit, any two sets whose differences have a fixed excess in the mean normalized autocorrelation can require a product of log-density losses of order $\log^4(1/\alpha)$. This gives a sharp limitation on the sifting step in the upper-bound argument. [Proof and exact Fourier checks](sifting-barrier.md)
