@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For $n$-point progression-free sets, the minimum effective number of sums under a maximum-entropy coupling is within absolute constant factors of $b_k(n)$. With arbitrary point weights of entropy $h$, the least entropy increase is $(1+o(1))\log(n/r_k(n))$ at $n=\lfloor e^h\rfloor$. [Proof and finite checks](coupled-sum-entropy.md)
+
 - If two integer sets have no two successive branching nodes along any base-$p$ digit path, each avoids $(p+1)$-term progressions and their sumset obeys the sharp lower bound $(|A||B|)^{\log(2p-1)/(2\log p)}$. [Proof for independently branching trees](separated-digit-trees.md)
 
 - Two base-$q$ sets of densities $\alpha,\beta$ in a $d$-digit interval realize at least $2^d(\alpha\beta)^{\theta_q}$ carry words, with a sharp explicit exponent. Two extremizers for $r_k(q^d)$ therefore realize $2^{d-o(d)}$ patterns. [Sharp bound, proof and exact finite checks](carry-words.md)
