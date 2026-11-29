@@ -32,6 +32,10 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- The full list of pairwise difference counts can agree for a three-term extremizer at $N=23$ and a set containing progressions. At every large $N$, any prescribed divergent loss from $r_k(N)$ permits such a pair where every fixed-length-progression-free subset of the partner has vanishing relative size. [Construction and exact examples](homometric-extremizers.md)
+
+- For prime cyclic sets with a constant three-term deficit, any two sets whose differences have a fixed excess in the mean normalized autocorrelation can require a product of log-density losses of order $\log^4(1/\alpha)$. This gives a sharp limitation on the sifting step in the upper-bound argument. [Proof and exact Fourier checks](sifting-barrier.md)
+
 - A ten-dimensional construction for three terms improves the coefficient of $\sqrt{\log N}$ to $2.188813488134$, with the same prefactor $N(\log N)^{1/4}$. Four of the doubled pairs use another copy of the ordinary two-band set. [Proof and exact volume](nested-three-term-block.md)
 
 - A six-dimensional construction for three terms gives exponent coefficient $2.201832775868$ with prefactor $N(\log N)^{1/4}$. Its additional points use time intervals determined by the transverse displacement. [Proof, exact volume and verification](curved-three-term-block.md)
