@@ -59,24 +59,29 @@ def slices(domain, upper, lower):
     return result
 
 
-def marker(domain, sheet=None):
-    upper = [Line(F(0), F(1, 4)), Line(V/2, F(0)), Line(-V/2, V/2)]
+def marker_bounds(sheet, v=V):
+    upper = [Line(F(0), F(1, 4)), Line(v/2, F(0)), Line(-v/2, v/2)]
     lower = [Line(-l.slope, -l.intercept) for l in upper]
     if sheet:
         beta = RATIO/(1+RATIO)
-        lower.append(Line(V*(HALF-beta), F(0)))
-        upper.append(Line(V/2, -V*ETA))
+        lower.append(Line(v*(HALF-beta), F(0)))
+        upper.append(Line(v/2, -v*ETA))
         if sheet == 'upper':
             beta_upper = GROWTH*RATIO/(2+GROWTH*RATIO)
-            upper.append(Line(V*(HALF-beta_upper), F(0)))
+            upper.append(Line(v*(HALF-beta_upper), F(0)))
+    return upper, lower
+
+
+def marker(domain, sheet=None):
+    upper, lower = marker_bounds(sheet)
     return slices(domain, upper, lower)
 
 
-def ordinary(cap):
+def ordinary(cap, v=V):
     zero = Line(F(0), F(0))
     high = slices((F(0), F(1, 3)),
-                  [Line(F(0), HALF), Line(2*V, F(0)), Line(-2*V, V)], [zero])
-    low = slices((F(1, 3), cap), [Line(F(0), HALF), Line(-V, HALF+V/2)], [zero])
+                  [Line(F(0), HALF), Line(2*v, F(0)), Line(-2*v, v)], [zero])
+    low = slices((F(1, 3), cap), [Line(F(0), HALF), Line(-v, HALF+v/2)], [zero])
     return high + low
 
 

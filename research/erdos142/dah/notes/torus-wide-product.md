@@ -1,5 +1,7 @@
 # An eight-dimensional lower bound for three-term progressions
 
+A later six-dimensional construction lowers the coefficient to $2.201832775868$. [Curved time intervals](curved-three-term-block.md)
+
 For the ordinary integer interval, this construction gives
 
 $$
