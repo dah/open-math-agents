@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For every fixed $k\ge3$, the logarithm base two of the number of progression-free sets is $(1+o(1))r_k(N)$ throughout a set of dyadic shells of density one. This includes the infinite-sequence counting question for three and four terms. [Proof and quantitative mean error](counting-on-most-scales.md)
+
 - For every positive $n$, there are $n$ three-term-free positive integers with each $x^{400}\le n^{599}$. A new 556564-point witness covers all 786 exceptions in the collaborator’s induction. [Construction and independent checks](zero-fiber-extension.md)
 
 - For $k=3$, a torus block of area $1/2-1/\sqrt{24}$ improves the constant in the Elsholtz–Hunter–Proske–Sauermann lower bound from $2.220039$ to $2.207093$ in natural-log units. Weighting the transverse distance by the distance to the switching line gives the factor $(\log N)^{1/4}$ in front of the exponential. A smaller rational block gives $2.217468$ with the entire bound for the ordinary integer $r_3(N)$ checked in Lean. [Construction and proof](torus-lower-bound.md#a-bounded-height-on-the-untrimmed-block) · [End-to-end certificate](torus-lower-bound.md#an-improvement-checked-end-to-end-in-lean)
