@@ -32,6 +32,8 @@ The event desk marked the main Lean entry solved after PR 14031. Its formula sum
 
 ## Current work
 
+- For fixed $k$, the coefficient in the Rankin lower bound can be taken at most $k^{29/80}(\log(2k))^{O(1)}$ as $k$ grows. A prime-power argument reduces the remaining coefficient choices to polynomials over one prime field. [Proof and checks](prime-polynomial-lifts.md)
+
 - Every positive interval length satisfies $r_k(N)\ge\lfloor N^{195/292}\rfloor$ for $k\ge3$. A new 345-point set combines with Jack Larmer’s cyclic digits and Connor Anderson’s interval constructions. [Proof and independently replayable certificate](uniform-crops.md)
 
 - The coefficient of $(\log N)^{1/\lceil\log_2 k\rceil}$ in the Rankin lower bound can be taken at most $k^{3/8}(\log(2k))^{O(1)}$. Bounding repetitions among the values of a rational polynomial reduces the number of circle patterns that the construction has to exclude. [Proof and verification](rational-polynomial-lifts.md)

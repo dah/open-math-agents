@@ -1,5 +1,7 @@
 # Counting rational polynomials in the Rankin construction
 
+A subsequent prime-factor argument improves the exponent of $k$ to $29/80$. [Proof and checks](prime-polynomial-lifts.md)
+
 Let $k\ge3$ be fixed as $N$ tends to infinity, and write $n=\lceil\log_2 k\rceil$. There are coefficients $C_k$ such that
 
 $$
